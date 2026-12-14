@@ -203,12 +203,12 @@ function AnalysisPanel() {
 
             {/* HUD corners */}
             <div className="absolute top-2.5 left-3 font-mono leading-relaxed" style={{ fontSize: '8px', color: 'rgba(0,212,255,0.45)' }}>
-              <div>JOINTS 14/14</div>
-              <div>CONF 97.3%</div>
+              <div>EXAMPLE</div>
+              <div>PASS ANALYSIS</div>
             </div>
             <div className="absolute top-2.5 right-3 font-mono text-right leading-relaxed" style={{ fontSize: '8px', color: 'rgba(0,212,255,0.45)' }}>
-              <div>120 FPS</div>
-              <div>8ms LAT</div>
+              <div>POSE</div>
+              <div>TRACKING</div>
             </div>
             <div className="absolute bottom-2.5 left-3 font-mono" style={{ fontSize: '8px', color: 'var(--text-subtle)' }}>
               PASS ANALYSIS · SET 2
@@ -353,7 +353,7 @@ export default function Hero() {
               transition={{ delay: 0.12, duration: 0.6 }}
             >
               <span className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: 'var(--cyan)' }} />
-              AI Biomechanics Engine · V2.1
+              AI volleyball feedback
             </motion.div>
 
             <h1 className="display-hero text-white mb-6">
@@ -365,7 +365,7 @@ export default function Hero() {
               className="text-lg leading-relaxed mb-10"
               style={{ color: 'var(--text-muted)', maxWidth: '420px' }}
             >
-              Frame-by-frame AI analysis of your volleyball mechanics. Pose estimation, joint tracking, and objective performance scoring — no guessing, no bias.
+              Film a pass or a set on your phone. Get a score out of 100 and the one fix that matters most, then re-test and watch the number move.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mb-14">
@@ -380,9 +380,9 @@ export default function Hero() {
 
             <div className="flex flex-wrap gap-10">
               {[
-                { value: '2,400+', label: 'Athletes Analyzed' },
-                { value: '94%',    label: 'Tracking Accuracy' },
-                { value: '<60s',   label: 'Analysis Time' },
+                { value: '0–100', label: 'Score every rep' },
+                { value: '1',     label: 'Fix at a time' },
+                { value: '2',     label: 'Skills: pass + set' },
               ].map((s) => (
                 <div key={s.label}>
                   <div className="text-2xl font-black text-white">{s.value}</div>

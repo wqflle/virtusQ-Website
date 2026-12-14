@@ -6,31 +6,31 @@ import { Plus, Minus } from 'lucide-react'
 const FAQS = [
   {
     q: 'What counts as a "video analysis"?',
-    a: 'Each video you upload and submit for analysis counts as one analysis. A single clip can contain multiple repetitions — we analyze the full clip and identify patterns across all reps. Free accounts get 2 analyses per month.',
+    a: 'Each video you upload and submit for analysis counts as one analysis. A single clip can contain multiple repetitions — we analyze the full clip and identify patterns across all reps. New free accounts get 3 analyses to start, then 1 a day.',
   },
   {
-    q: 'What video formats and lengths are supported?',
-    a: 'We accept MP4, MOV, and AVI files up to 4K resolution. Clips can be up to 3 minutes long. For best results, we recommend 8–30 second clips focusing on a single skill (pass or set).',
+    q: 'What kind of video works best?',
+    a: 'Film in the app or upload a clip from your camera roll. For the best results, keep it short (around 5–30 seconds), film side-on in good light, and show one skill (a pass or a set) with your whole body in frame.',
   },
   {
     q: 'How accurate is the AI analysis?',
-    a: 'Our pose estimation engine achieves 94.2% joint detection accuracy across controlled testing. Accuracy improves with clear camera angles, good lighting, and stable footage. We display a per-joint confidence score in every analysis.',
+    a: 'The score comes from pose estimation, so it depends on the clip. Steady, well-lit, side-on footage with your whole body in frame gives the most reliable result. It’s a training aid, not a replacement for a coach.',
   },
   {
     q: 'Can I switch plans or cancel at any time?',
-    a: 'Yes, completely. You can upgrade, downgrade, or cancel from your account settings at any time. If you cancel a paid plan, your access continues until the end of the current billing period — no penalty, no friction.',
+    a: 'Yes. Subscriptions are managed through the App Store or Google Play, so you cancel in your Apple ID or Google Play subscription settings. You keep Elite until the end of the period you’ve paid for. See our refund policy for refunds.',
   },
   {
     q: 'What is the Club plan and how does it work?',
-    a: 'The Club plan gives Elite-tier access to up to 15 athletes under one account. Coaches get a team dashboard with side-by-side player comparisons, team-wide weakness reports, and bulk analysis tools. Ideal for high school teams, clubs, and academies.',
+    a: 'One Club subscription (bought in the app) gives Elite to up to 15 players. The coach creates the club, shares the club code, and players enter it in the app to join. Coaches also get a dashboard and a club leaderboard.',
   },
   {
-    q: 'Is there an app, or is this web-only?',
-    a: 'VirtusQ is available on iOS and web. You can film and upload directly from the iOS app, or upload from any device via the web dashboard. Analysis results sync across devices.',
+    q: 'Which phones does it work on?',
+    a: 'VirtusQ is on iPhone now, with Android coming soon. Your results are saved to your account.',
   },
   {
     q: 'Do you store my videos?',
-    a: 'Yes, securely. Your video clips are stored encrypted and never shared with third parties. You can delete any video from your account at any time. We use your uploaded data only to generate your analysis.',
+    a: 'Clips are sent to our servers to be analysed, and your results are saved to your account. Clips are only kept to improve our AI if you turn that on in the app. We never sell your data. You can delete your account and data at any time. Full details are in our privacy policy.',
   },
 ]
 
@@ -77,6 +77,8 @@ export default function PricingFAQ() {
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                 style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
                 onClick={() => setOpen(open === i ? null : i)}
+                type="button"
+                aria-expanded={open === i}
               >
                 <span className="font-semibold text-white text-base">{faq.q}</span>
                 <div

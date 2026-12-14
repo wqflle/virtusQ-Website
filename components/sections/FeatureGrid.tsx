@@ -7,7 +7,7 @@ const FEATURES = [
     icon: BrainCog,
     label: 'Scoring Engine',
     title: 'AI Technique Scoring',
-    body: 'Every movement is evaluated against a dataset of elite volleyball mechanics. A single objective score (0–100) tells you exactly where you stand.',
+    body: 'Every rep is scored on technique, posture, stability and consistency. A single objective score (0–100) tells you exactly where you stand.',
     metrics: [
       { label: 'Your Score', value: '84', unit: '/100' },
       { label: 'Percentile', value: '78th', unit: '' },

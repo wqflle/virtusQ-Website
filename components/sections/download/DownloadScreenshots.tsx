@@ -274,7 +274,7 @@ export default function DownloadScreenshots() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.14 }}
           >
-            From upload to coaching fix in under 60 seconds. No equipment. No subscription required to start.
+            Film it, upload it, get your score and one fix. No equipment. No subscription needed to start.
           </motion.p>
         </div>
 

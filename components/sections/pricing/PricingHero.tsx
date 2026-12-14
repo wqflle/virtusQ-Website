@@ -53,9 +53,8 @@ export default function PricingHero() {
         >
           {[
             'No credit card for Free',
-            'Cancel anytime',
-            'Instant access',
-            '2,400+ athletes',
+            'Cancel anytime in your app store',
+            'Passing and setting'
           ].map((item) => (
             <div key={item} className="flex items-center gap-2">
               <div className="w-1 h-1 rounded-full" style={{ background: 'var(--cyan)' }} />

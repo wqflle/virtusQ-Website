@@ -61,7 +61,7 @@ const IMPROVEMENTS = [
 
 const FIXES = [
   'Bring forearms together — platform must be flat at contact',
-  'Form platform 80ms earlier before ball arrival',
+  'Form your platform earlier, before the ball arrives',
   'Bend knees lower to improve contact height consistency',
   'Transfer weight through ball for directional control',
 ]

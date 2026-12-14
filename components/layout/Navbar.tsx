@@ -22,6 +22,7 @@ export default function Navbar() {
 
   return (
     <header
+      role="banner"
       style={{
         position: 'fixed',
         top: 0,
@@ -38,7 +39,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group" style={{ textDecoration: 'none' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="VirtusQ" width={30} height={30} style={{ borderRadius: '6px' }} />
+          <img src="/logo.svg" alt="" width={30} height={30} style={{ borderRadius: '6px' }} />
           <span className="font-black text-[17px] tracking-tight text-white" style={{ letterSpacing: '-0.02em' }}>
             VIRTUSQ
           </span>
@@ -50,14 +51,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium"
-              style={{
-                color: 'var(--text-muted)',
-                textDecoration: 'none',
-                transition: 'color 0.15s',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = '#fff' }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)' }}
+              className="text-sm font-medium footer-link"
             >
               {link.label}
             </Link>
@@ -81,7 +75,9 @@ export default function Navbar() {
           className="md:hidden p-2 rounded-lg"
           style={{ color: 'white', background: 'transparent', border: 'none', cursor: 'pointer' }}
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -92,6 +88,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             key="mobile-menu"
+            id="mobile-menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

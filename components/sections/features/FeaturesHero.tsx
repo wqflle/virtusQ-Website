@@ -2,9 +2,9 @@
 import { motion } from 'framer-motion'
 
 const STATS = [
-  { value: '14', label: 'Joint keypoints tracked' },
-  { value: '120fps', label: 'Frame analysis rate' },
-  { value: '6', label: 'Positions supported' },
+  { value: '0–100', label: 'Score for every rep' },
+  { value: '4', label: 'Areas broken down' },
+  { value: '1', label: 'Fix at a time' },
   { value: '2', label: 'Skills analyzed' },
 ]
 

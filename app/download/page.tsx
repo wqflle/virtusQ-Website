@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import DownloadHero from '@/components/sections/download/DownloadHero'
 import DownloadSkills from '@/components/sections/download/DownloadSkills'
 import DownloadScreenshots from '@/components/sections/download/DownloadScreenshots'
-import SocialProof from '@/components/sections/SocialProof'
 import PricingSection from '@/components/sections/PricingSection'
 import FinalCTA from '@/components/sections/FinalCTA'
 
@@ -17,7 +16,6 @@ export default function DownloadPage() {
       <DownloadHero />
       <DownloadSkills />
       <DownloadScreenshots />
-      <SocialProof />
       <PricingSection />
       <FinalCTA />
     </>

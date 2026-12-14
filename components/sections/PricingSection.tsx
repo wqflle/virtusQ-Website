@@ -1,77 +1,49 @@
 'use client'
 import { motion } from 'framer-motion'
-import { Check, Zap, Star, Users } from 'lucide-react'
+import { Check, Star, Users } from 'lucide-react'
 import Link from 'next/link'
 
-const TIERS = [
+const TIERS: Array<{
+  id: string; name: string; price: number | null; priceNote: string; description: string;
+  icon: typeof Star | null; cta: string; ctaStyle: string; highlighted?: boolean; badge?: string;
+  features: string[]; notIncluded: string[];
+}> = [
   {
     id: 'free',
     name: 'Free',
     price: null,
-    priceNote: 'Always free',
-    description: 'Start with your first analysis today. No card required.',
+    priceNote: 'Free to start',
+    description: 'Try it on your own reps. No card needed.',
     icon: null,
-    cta: 'Get Started',
+    cta: 'Get the app',
     ctaStyle: 'secondary',
     features: [
-      '2 video analyses per month',
-      'Performance score (0–100)',
-      'Basic position feedback',
-      'Top 2 technical flaws identified',
-      'Mobile app access',
+      '3 analyses to start, then 1 a day',
+      'Score out of 100 for passing and setting',
+      'The one fix that matters most',
+      'Score change on every re-test',
+      '3 free AI coach messages',
     ],
-    notIncluded: [
-      'Full biomechanical breakdown',
-      'Progress tracking',
-      'Detailed correction instructions',
-      'Benchmark comparison',
-    ],
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    price: 15,
-    priceNote: 'per month',
-    description: 'For serious athletes training consistently and tracking progress.',
-    icon: Zap,
-    cta: 'Start Pro',
-    ctaStyle: 'secondary',
-    features: [
-      'Unlimited video analyses',
-      'Full biomechanical breakdown',
-      'All technical flaws ranked by impact',
-      'Detailed correction instructions',
-      'Progress tracking over time',
-      'Position-specific coaching logic',
-      '120fps frame-by-frame view',
-      'Mobile + web access',
-    ],
-    notIncluded: [
-      'Priority processing',
-      'Elite benchmark database',
-      'Downloadable PDF reports',
-    ],
+    notIncluded: ['Unlimited analyses', 'Unlimited AI coach', 'Pattern Finder'],
   },
   {
     id: 'elite',
     name: 'Elite',
-    price: 25,
-    priceNote: 'per month',
-    description: 'For athletes training at the highest level who need every edge.',
+    price: null,
+    priceNote: 'Monthly or yearly · price shown in the app',
+    description: 'For players training most weeks who want every rep checked.',
     icon: Star,
-    cta: 'Go Elite',
+    cta: 'Start in the app',
     ctaStyle: 'primary',
     highlighted: true,
-    badge: 'MOST POPULAR',
+    badge: 'FULL ACCESS',
     features: [
-      'Everything in Pro',
-      'Priority processing (<30s avg.)',
-      'Elite benchmark comparison database',
-      'Downloadable PDF analysis reports',
-      'Historical technique trend graphs',
-      'Pre/post comparison side-by-side',
-      'Recruiting-grade video annotations',
-      'Priority support',
+      'Unlimited analyses',
+      'Unlimited AI coach, based on your own clips',
+      'Pattern Finder across several reps',
+      'Drills matched to your fixes',
+      'Progress history, weekly recaps and season wrap',
+      'All app themes',
     ],
     notIncluded: [],
   },
@@ -79,20 +51,17 @@ const TIERS = [
     id: 'club',
     name: 'Club',
     price: 200,
-    priceNote: 'per month · up to 15 players',
-    description: 'Elite access for your entire roster. Built for teams and coaches.',
+    priceNote: 'Up to 15 players · buy in the app · local price may vary',
+    description: 'One subscription covers your whole squad. Players join with your club code.',
     icon: Users,
-    cta: 'Contact Us',
+    cta: 'Get it in the app',
     ctaStyle: 'outline',
     features: [
-      'Elite access for 15 players',
-      'Coach dashboard & team view',
-      'Side-by-side player comparisons',
-      'Team-wide weakness reports',
-      'Bulk analysis queue',
-      'Roster management tools',
-      'Dedicated account manager',
-      'Custom onboarding session',
+      'Elite for up to 15 players',
+      'Players join with a club code',
+      'Coach dashboard',
+      'Club leaderboard',
+      'Manage and remove members anytime',
     ],
     notIncluded: [],
   },
@@ -144,7 +113,7 @@ export default function PricingSection() {
         </div>
 
         {/* Tier cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
           {TIERS.map((tier, i) => {
             const Icon = tier.icon
             return (
@@ -196,9 +165,9 @@ export default function PricingSection() {
                         <span className="text-xs" style={{ color: 'var(--text-muted)' }}>/mo</span>
                       </div>
                     ) : (
-                      <div className="text-4xl font-black text-white mb-1">$0</div>
+                      <div className="text-4xl font-black text-white mb-1">{tier.id === 'free' ? '$0' : tier.id === 'elite' ? 'In the app' : 'Let\u2019s talk'}</div>
                     )}
-                    <div className="text-[10px] font-mono" style={{ color: 'var(--text-subtle)' }}>{tier.priceNote}</div>
+                    <div className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{tier.priceNote}</div>
 
                     <p className="text-sm mt-4 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                       {tier.description}
@@ -230,7 +199,7 @@ export default function PricingSection() {
 
                   {/* CTA */}
                   <Link
-                    href={tier.id === 'club' ? '/contact' : '/download'}
+                    href="/download"
                     className={
                       tier.ctaStyle === 'primary'
                         ? 'btn-primary justify-center text-center'

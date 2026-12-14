@@ -6,7 +6,7 @@ import PricingFAQ from '@/components/sections/pricing/PricingFAQ'
 
 export const metadata: Metadata = {
   title: 'Pricing — VirtusQ',
-  description: 'Start free. Scale when ready. Pro at $15/mo, Elite at $25/mo, Club teams at $200/mo.',
+  description: 'Start free with 3 analyses. Upgrade to Elite in the app for unlimited analyses and the AI coach.',
 }
 
 export default function PricingPage() {

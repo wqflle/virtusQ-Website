@@ -2,11 +2,14 @@ import './globals.css'
 import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import Providers from '@/components/layout/Providers'
+import CookieConsent from '@/components/layout/CookieConsent'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://virtusq.com'),
   title: 'VirtusQ — AI Volleyball Performance Analysis',
-  description: 'Frame-by-frame AI analysis of your volleyball mechanics. Pose estimation, joint tracking, and objective performance scoring — no guessing.',
-  keywords: 'volleyball AI analysis, biomechanics scoring, pose estimation, volleyball technique, performance tracking',
+  description: 'Film a pass or a set on your phone and get a score out of 100, plus the one fix that matters most. AI feedback for volleyball passing and setting.',
+  keywords: 'volleyball app, volleyball passing, volleyball setting, volleyball training, AI volleyball coach',
   icons: {
     icon: '/logo.svg',
     shortcut: '/logo.svg',
@@ -31,9 +34,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <Navbar />
-        {children}
-        <Footer />
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Providers>
+          <Navbar />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+          <CookieConsent />
+        </Providers>
       </body>
     </html>
   )

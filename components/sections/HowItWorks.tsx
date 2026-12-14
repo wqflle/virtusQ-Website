@@ -7,8 +7,8 @@ const STEPS = [
     n: '01',
     icon: Upload,
     title: 'Upload your clip',
-    body: 'Record your pass or set and upload directly from your phone or camera. Any angle, any court, any lighting.',
-    detail: 'MP4 · MOV · AVI · 4K supported',
+    body: 'Film your pass or set on your phone. Side-on, steady, good light, whole body in frame.',
+    detail: 'Film in the app or pick a clip from your camera roll',
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
@@ -41,8 +41,8 @@ const STEPS = [
     n: '02',
     icon: Cpu,
     title: 'AI extracts biomechanics frame-by-frame',
-    body: 'Our pose estimation engine processes every frame at 120fps, detecting 14 key joint positions and computing movement vectors, velocity curves, and timing data.',
-    detail: '14 joints · 120fps · <60s processing',
+    body: 'Pose estimation tracks your body through the rep and measures how your platform or hands, posture and balance move.',
+    detail: 'Pose estimation · score out of 100',
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
@@ -80,8 +80,8 @@ const STEPS = [
     n: '03',
     icon: BarChart3,
     title: 'Performance score generated (0–100)',
-    body: 'Every mechanical element is quantified and weighted against position-specific elite benchmarks. You receive a single, objective number — and a full breakdown behind it.',
-    detail: 'Compared against elite athlete benchmarks',
+    body: 'You get one score out of 100, with technique, posture, stability and consistency broken out underneath it.',
+    detail: 'Compared with your own last reps',
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
@@ -111,7 +111,7 @@ const STEPS = [
             transition={{ duration: 1.3, delay: 0.5 }}
           />
         </div>
-        <div style={{ color: 'var(--text-muted)' }}>Above 78th percentile</div>
+        <div style={{ color: 'var(--text-muted)' }}>Example: +12 since last rep</div>
       </div>
     ),
   },
@@ -119,7 +119,7 @@ const STEPS = [
     n: '04',
     icon: Target,
     title: 'Receive your exact technical fixes',
-    body: 'Not generic tips. Specific corrections tied to your exact video frame. "Your platform angle is 18° too wide at contact — bring your forearms together earlier for consistent ball direction."',
+    body: 'Not generic tips. The fix that matters most for this rep, with a drill to work on it. "Your platform angle is 18° too wide at contact — bring your forearms together earlier for consistent ball direction."',
     detail: 'Prioritized by performance impact',
     mockup: (
       <div

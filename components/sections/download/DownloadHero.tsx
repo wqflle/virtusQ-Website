@@ -223,16 +223,8 @@ export default function DownloadHero() {
             >
               <AppStoreBadge />
               <div>
-                <div className="flex items-center gap-1 mb-1">
-                  {[0,1,2,3,4].map(i => (
-                    <svg key={i} viewBox="0 0 16 16" width="13" height="13" fill="#ff9d00">
-                      <path d="M8 1l2.16 4.37L15 6.27l-3.5 3.41.83 4.82L8 12.12l-4.33 2.38.83-4.82L1 6.27l4.84-.9z"/>
-                    </svg>
-                  ))}
-                  <span className="ml-1 font-mono text-xs" style={{ color: 'var(--text-muted)' }}>4.9</span>
-                </div>
                 <div className="text-xs" style={{ color: 'var(--text-subtle)' }}>
-                  Rated on the App Store · Free to start
+                  Free to start · iPhone, Android coming soon
                 </div>
               </div>
             </motion.div>

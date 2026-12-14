@@ -5,7 +5,7 @@ const PAINS = [
   {
     number: '01',
     headline: 'You repeat the same mistakes for months.',
-    body: 'Without objective data, the same technical errors compound every session. Nobody can see a 12-millisecond timing gap with the naked eye.',
+    body: 'Without objective data, the same technical errors compound every session. Small timing errors are hard to see at full speed.',
     accent: 'rgba(255,61,61,0.08)',
     border: 'rgba(255,61,61,0.14)',
   },

@@ -45,21 +45,19 @@ const JOINT_LABELS: { key: string; label: string; value: number; x: number; y: n
 ]
 
 const SPECS = [
-  { label: 'Tracking Rate',      value: '120 fps' },
-  { label: 'Joint Keypoints',    value: '14 nodes' },
-  { label: 'Detection Accuracy', value: '94.2%' },
-  { label: 'Analysis Latency',   value: '< 60 sec' },
-  { label: 'Video Formats',      value: 'MP4 / MOV / AVI' },
-  { label: 'Resolution Support', value: 'Up to 4K' },
+  { label: 'Skills scored',      value: 'Passing, setting' },
+  { label: 'Score',              value: '0–100' },
+  { label: 'Breakdown',          value: '4 areas' },
+  { label: 'Filmed on',          value: 'Your phone' },
 ]
 
 const CAPABILITIES = [
   'Pose estimation via deep convolutional network',
-  'Frame-differencing for velocity & acceleration vectors',
-  'Contact point triangulation and platform angle measurement',
-  'Jump timing offset detection (±8ms resolution)',
-  'Position-specific benchmark comparison database',
-  'Movement efficiency score across full skill repertoire',
+  'Movement tracked across the whole rep',
+  'Platform and hand position at contact',
+  'Balance and stability through the movement',
+  'Feedback tuned to the position you play',
+  'One score you can track rep to rep',
 ]
 
 export default function AIEngine() {
@@ -139,7 +137,7 @@ export default function AIEngine() {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00e676] pulse-dot" />
-                  <span className="font-mono text-[8px]" style={{ color: '#00e676' }}>14 / 14 LOCKED</span>
+                  <span className="font-mono text-[8px]" style={{ color: '#00e676' }}>TRACKING</span>
                 </div>
               </div>
 

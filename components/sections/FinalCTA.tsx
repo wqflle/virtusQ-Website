@@ -119,7 +119,7 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.35 }}
         >
-          2,400+ ATHLETES · 94% ACCURACY · NO CREDIT CARD REQUIRED
+          FREE TO START · NO CREDIT CARD REQUIRED
         </motion.p>
       </div>
     </section>
