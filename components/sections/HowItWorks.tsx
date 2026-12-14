@@ -12,11 +12,11 @@ const STEPS = [
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
-        style={{ background: '#02040a', border: '1px solid rgba(0,212,255,0.1)' }}
+        style={{ background: '#0b0b0d', border: '1px solid rgba(255,91,31,0.1)' }}
       >
         <div style={{ color: 'var(--text-subtle)' }} className="mb-3">UPLOADING</div>
         <div className="flex items-center gap-3 mb-2.5">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0,212,255,0.1)' }}>
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(255,91,31,0.1)' }}>
             <Upload size={14} style={{ color: 'var(--cyan)' }} />
           </div>
           <div className="flex-1">
@@ -46,7 +46,7 @@ const STEPS = [
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
-        style={{ background: '#02040a', border: '1px solid rgba(0,212,255,0.1)' }}
+        style={{ background: '#0b0b0d', border: '1px solid rgba(255,91,31,0.1)' }}
       >
         <div className="flex items-center justify-between mb-3">
           <span style={{ color: 'var(--text-subtle)' }}>ANALYZING</span>
@@ -85,7 +85,7 @@ const STEPS = [
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
-        style={{ background: '#02040a', border: '1px solid rgba(0,212,255,0.1)' }}
+        style={{ background: '#0b0b0d', border: '1px solid rgba(255,91,31,0.1)' }}
       >
         <div style={{ color: 'var(--text-subtle)' }} className="mb-3">SCORE</div>
         <div className="flex items-baseline gap-1 mb-3">
@@ -104,7 +104,7 @@ const STEPS = [
         <div className="h-1.5 rounded-full overflow-hidden mb-2" style={{ background: 'rgba(255,255,255,0.06)' }}>
           <motion.div
             className="h-full rounded-full"
-            style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+            style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
             initial={{ width: 0 }}
             whileInView={{ width: '84%' }}
             viewport={{ once: true }}
@@ -124,7 +124,7 @@ const STEPS = [
     mockup: (
       <div
         className="rounded-xl p-4 font-mono text-xs"
-        style={{ background: '#02040a', border: '1px solid rgba(0,212,255,0.1)' }}
+        style={{ background: '#0b0b0d', border: '1px solid rgba(255,91,31,0.1)' }}
       >
         <div style={{ color: 'var(--text-subtle)' }} className="mb-3">CORRECTIONS</div>
         {[
@@ -209,7 +209,7 @@ export default function HowItWorks() {
                       width: '44px',
                       height: '44px',
                       background: 'var(--cyan-dim)',
-                      border: '1px solid rgba(0,212,255,0.18)',
+                      border: '1px solid rgba(255,91,31,0.18)',
                     }}
                   >
                     <Icon size={18} style={{ color: 'var(--cyan)' }} />

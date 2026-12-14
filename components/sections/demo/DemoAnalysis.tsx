@@ -77,7 +77,7 @@ export default function DemoAnalysis() {
         {/* Sample result panel */}
         <motion.div
           className="rounded-2xl overflow-hidden mb-12"
-          style={{ border: '1px solid rgba(0,212,255,0.14)', background: '#04060d' }}
+          style={{ border: '1px solid rgba(255,91,31,0.14)', background: '#04060d' }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -86,7 +86,7 @@ export default function DemoAnalysis() {
           {/* Result header */}
           <div
             className="flex items-center justify-between px-6 py-4"
-            style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+            style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
           >
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#00e676]" />
@@ -121,7 +121,7 @@ export default function DemoAnalysis() {
               <div className="h-1.5 rounded-full overflow-hidden mb-3" style={{ background: 'rgba(255,255,255,0.06)' }}>
                 <motion.div
                   className="h-full rounded-full"
-                  style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+                  style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
                   initial={{ width: 0 }}
                   whileInView={{ width: '84%' }}
                   viewport={{ once: true }}
@@ -136,7 +136,7 @@ export default function DemoAnalysis() {
                   <div key={m.label}>
                     <div className="flex justify-between font-mono text-[9px] mb-1.5">
                       <span style={{ color: 'var(--text-muted)' }}>{m.label}</span>
-                      <span style={{ color: m.status === 'issue' ? '#ff3d3d' : m.status === 'warning' ? '#ff9d00' : '#00d4ff' }}>
+                      <span style={{ color: m.status === 'issue' ? '#ff3d3d' : m.status === 'warning' ? '#ff9d00' : '#FF5B1F' }}>
                         {m.score}
                       </span>
                     </div>
@@ -144,7 +144,7 @@ export default function DemoAnalysis() {
                       <motion.div
                         className="h-full rounded-full"
                         style={{
-                          backgroundColor: m.status === 'issue' ? '#ff3d3d' : m.status === 'warning' ? '#ff9d00' : '#00d4ff',
+                          backgroundColor: m.status === 'issue' ? '#ff3d3d' : m.status === 'warning' ? '#ff9d00' : '#FF5B1F',
                         }}
                         initial={{ width: 0 }}
                         whileInView={{ width: `${m.score}%` }}

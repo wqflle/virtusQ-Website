@@ -71,7 +71,7 @@ export default function VisualDemo() {
     <section className="section-y relative overflow-hidden" style={{ background: 'var(--void)' }}>
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,212,255,0.03) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,91,31,0.03) 0%, transparent 70%)' }}
       />
 
       <div className="container-max">
@@ -114,7 +114,7 @@ export default function VisualDemo() {
         {/* Before / After comparison */}
         <motion.div
           className="rounded-2xl overflow-hidden mb-12"
-          style={{ border: '1px solid rgba(0,212,255,0.12)', background: '#050710' }}
+          style={{ border: '1px solid rgba(255,91,31,0.12)', background: '#0e0e11' }}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -123,10 +123,10 @@ export default function VisualDemo() {
           {/* Panel header */}
           <div
             className="flex items-center justify-between px-6 py-4"
-            style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+            style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
           >
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#00d4ff] pulse-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#FF5B1F] pulse-dot" />
               <span className="font-mono text-[10px] tracking-[0.18em]" style={{ color: 'var(--cyan)' }}>
                 COMPARATIVE ANALYSIS · SESSION DELTA
               </span>
@@ -166,7 +166,7 @@ export default function VisualDemo() {
             {/* Delta center */}
             <div
               className="flex flex-col items-center justify-center p-8"
-              style={{ background: 'rgba(0,212,255,0.02)' }}
+              style={{ background: 'rgba(255,91,31,0.02)' }}
             >
               <div className="font-mono text-[9px] tracking-widest mb-4" style={{ color: 'var(--text-subtle)' }}>
                 8 WEEK DELTA
@@ -195,7 +195,7 @@ export default function VisualDemo() {
                     />
                     <motion.div
                       className="absolute top-0 left-0 h-full rounded-full"
-                      style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+                      style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
                       initial={{ width: 0 }}
                       whileInView={{ width: `${imp.after}%` }}
                       viewport={{ once: true }}
@@ -215,7 +215,7 @@ export default function VisualDemo() {
                 AFTER · SESSION 9
               </div>
               <div className="flex justify-center mb-6">
-                <ScoreRing score={84} color="#00d4ff" label="Performance Score" />
+                <ScoreRing score={84} color="#FF5B1F" label="Performance Score" />
               </div>
               <div className="space-y-3">
                 {FIXES.map((fix) => (

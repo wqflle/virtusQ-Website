@@ -6,8 +6,8 @@ import PricingSection from '@/components/sections/PricingSection'
 import FinalCTA from '@/components/sections/FinalCTA'
 
 export const metadata: Metadata = {
-  title: 'Download — VirtusQ',
-  description: 'Download VirtusQ on the App Store. AI volleyball coach that analyzes your passing and setting technique. Objective 0–100 score and exact coaching fixes. Free to start.',
+  title: 'Download — Dime',
+  description: 'Download Dime on the App Store. AI volleyball coach that analyzes your passing and setting technique. Objective 0–100 score and exact coaching fixes. Free to start.',
 }
 
 export default function DownloadPage() {

@@ -72,7 +72,7 @@ export default function PricingSection() {
     <section className="section-y relative overflow-hidden" style={{ background: 'var(--void)' }}>
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,212,255,0.03) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,91,31,0.03) 0%, transparent 70%)' }}
       />
 
       <div className="container-max">
@@ -121,9 +121,9 @@ export default function PricingSection() {
                 key={tier.id}
                 className={`relative rounded-2xl overflow-hidden flex flex-col`}
                 style={{
-                  background: tier.highlighted ? 'rgba(0,212,255,0.05)' : 'var(--surface)',
-                  border: tier.highlighted ? '1px solid rgba(0,212,255,0.3)' : '1px solid rgba(255,255,255,0.06)',
-                  boxShadow: tier.highlighted ? '0 0 60px rgba(0,212,255,0.08)' : 'none',
+                  background: tier.highlighted ? 'rgba(255,91,31,0.05)' : 'var(--surface)',
+                  border: tier.highlighted ? '1px solid rgba(255,91,31,0.3)' : '1px solid rgba(255,255,255,0.06)',
+                  boxShadow: tier.highlighted ? '0 0 60px rgba(255,91,31,0.08)' : 'none',
                 }}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -134,7 +134,7 @@ export default function PricingSection() {
                 {tier.highlighted && (
                   <div
                     className="absolute top-0 left-0 right-0 text-center py-1.5 font-mono text-[9px] tracking-widest font-bold"
-                    style={{ background: 'var(--cyan)', color: '#020208' }}
+                    style={{ background: 'var(--cyan)', color: '#0c0c0e' }}
                   >
                     {tier.badge}
                   </div>
@@ -150,7 +150,7 @@ export default function PricingSection() {
                           style={{
                             width: '28px',
                             height: '28px',
-                            background: tier.highlighted ? 'rgba(0,212,255,0.12)' : 'rgba(255,255,255,0.05)',
+                            background: tier.highlighted ? 'rgba(255,91,31,0.12)' : 'rgba(255,255,255,0.05)',
                           }}
                         >
                           <Icon size={14} style={{ color: tier.highlighted ? 'var(--cyan)' : 'var(--text-muted)' }} />

@@ -18,7 +18,7 @@ const DETAILS = [
       { label: 'Skills', value: 'Passing, setting' },
       { label: 'Method', value: 'Pose estimation' },
     ],
-    gradient: 'from-[rgba(0,212,255,0.08)] to-transparent',
+    gradient: 'from-[rgba(255,91,31,0.08)] to-transparent',
   },
   {
     icon: Activity,
@@ -35,7 +35,7 @@ const DETAILS = [
       { label: 'Re-test', value: 'Score change shown' },
       { label: 'Drills', value: 'Matched to the fix' },
     ],
-    gradient: 'from-[rgba(29,106,255,0.06)] to-transparent',
+    gradient: 'from-[rgba(226,68,12,0.06)] to-transparent',
   },
   {
     icon: Shield,
@@ -52,7 +52,7 @@ const DETAILS = [
       { label: 'Feedback', value: 'Position-aware' },
       { label: 'Leaderboard', value: 'By position' },
     ],
-    gradient: 'from-[rgba(0,212,255,0.06)] to-transparent',
+    gradient: 'from-[rgba(255,91,31,0.06)] to-transparent',
   },
   {
     icon: FileText,
@@ -98,8 +98,8 @@ export default function FeaturesDetail() {
                       style={{
                         width: '44px',
                         height: '44px',
-                        background: 'rgba(0,212,255,0.08)',
-                        border: '1px solid rgba(0,212,255,0.16)',
+                        background: 'rgba(255,91,31,0.08)',
+                        border: '1px solid rgba(255,91,31,0.16)',
                       }}
                     >
                       <Icon size={20} style={{ color: 'var(--cyan)' }} />
@@ -125,7 +125,7 @@ export default function FeaturesDetail() {
                     className="rounded-2xl p-8"
                     style={{
                       background: `linear-gradient(135deg, rgba(5,7,16,1) 0%, rgba(8,10,18,1) 100%)`,
-                      border: '1px solid rgba(0,212,255,0.1)',
+                      border: '1px solid rgba(255,91,31,0.1)',
                     }}
                   >
                     <div className="font-mono text-[10px] tracking-widest mb-6" style={{ color: 'var(--text-subtle)' }}>

@@ -60,7 +60,7 @@ const INSIGHT_KEYS: { key: string; label: string; scale: number }[] = [
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function qualityColor(q: string) {
-  if (q === 'good') return '#00d4ff'
+  if (q === 'good') return '#FF5B1F'
   if (q === 'bad')  return '#ff3d3d'
   return '#ff9d00'
 }
@@ -73,7 +73,7 @@ function qualityLabel(q: string, skill: string) {
 }
 
 function scoreColor(s: number) {
-  if (s >= 80) return '#00d4ff'
+  if (s >= 80) return '#FF5B1F'
   if (s >= 60) return '#00e676'
   if (s >= 40) return '#ff9d00'
   return '#ff3d3d'
@@ -98,7 +98,7 @@ function SkeletonSVG() {
       {BONES.map(([x1,y1,x2,y2], i) => (
         <motion.line
           key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-          stroke="rgba(0,212,255,0.5)" strokeWidth="1.5" strokeLinecap="round"
+          stroke="rgba(255,91,31,0.5)" strokeWidth="1.5" strokeLinecap="round"
           animate={{ opacity:[0.3,1,0.3], strokeWidth:[1.5,2.5,1.5] }}
           transition={{ duration:1.8, delay:i*0.07, repeat:Infinity, ease:'easeInOut' }}
         />
@@ -195,7 +195,7 @@ export default function DemoHero() {
       <div className="absolute inset-0 grid-bg opacity-50" />
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(0,212,255,0.06) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255,91,31,0.06) 0%, transparent 65%)' }}
       />
 
       <div className="container-max relative">
@@ -251,11 +251,11 @@ export default function DemoHero() {
                 <div
                   id="upload"
                   className="rounded-2xl overflow-hidden"
-                  style={{ background: '#050710', border: '1px solid rgba(0,212,255,0.14)' }}
+                  style={{ background: '#0e0e11', border: '1px solid rgba(255,91,31,0.14)' }}
                 >
                   <div
                     className="flex items-center gap-2 px-5 py-3.5"
-                    style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                    style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
                   >
                     <span className="w-2 h-2 rounded-full pulse-dot" style={{ background: 'var(--cyan)' }} />
                     <span className="font-mono text-[10px] tracking-widest" style={{ color: 'var(--cyan)' }}>
@@ -302,13 +302,13 @@ export default function DemoHero() {
                       onDragLeave={() => setDragOver(false)}
                       className="rounded-xl border-2 border-dashed flex flex-col items-center justify-center py-12 px-6 text-center cursor-pointer transition-all"
                       style={{
-                        borderColor: dragOver ? 'var(--cyan)' : 'rgba(0,212,255,0.22)',
-                        background:  dragOver ? 'rgba(0,212,255,0.06)' : 'rgba(0,212,255,0.02)',
+                        borderColor: dragOver ? 'var(--cyan)' : 'rgba(255,91,31,0.22)',
+                        background:  dragOver ? 'rgba(255,91,31,0.06)' : 'rgba(255,91,31,0.02)',
                       }}
                     >
                       <div
                         className="flex items-center justify-center rounded-2xl mb-4"
-                        style={{ width: '56px', height: '56px', background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.16)' }}
+                        style={{ width: '56px', height: '56px', background: 'rgba(255,91,31,0.08)', border: '1px solid rgba(255,91,31,0.16)' }}
                       >
                         <Upload size={24} style={{ color: 'var(--cyan)' }} />
                       </div>
@@ -370,11 +370,11 @@ export default function DemoHero() {
             >
               <div
                 className="rounded-2xl overflow-hidden"
-                style={{ background: '#050710', border: '1px solid rgba(0,212,255,0.18)' }}
+                style={{ background: '#0e0e11', border: '1px solid rgba(255,91,31,0.18)' }}
               >
                 <div
                   className="flex items-center justify-between px-5 py-3.5"
-                  style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                  style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full pulse-dot" style={{ background: 'var(--cyan)' }} />
@@ -410,7 +410,7 @@ export default function DemoHero() {
                   <div className="h-0.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
                     <motion.div
                       className="h-full rounded-full"
-                      style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+                      style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
                       initial={{ width: '5%' }}
                       animate={{ width: `${progressPct}%` }}
                       transition={{ duration: 0.9 }}
@@ -452,12 +452,12 @@ export default function DemoHero() {
 
               <div
                 className="rounded-2xl overflow-hidden"
-                style={{ border: '1px solid rgba(0,212,255,0.14)', background: '#04060d' }}
+                style={{ border: '1px solid rgba(255,91,31,0.14)', background: '#04060d' }}
               >
                 {/* Status bar */}
                 <div
                   className="flex items-center justify-between px-6 py-4 flex-wrap gap-3"
-                  style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                  style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full" style={{ background: '#00e676' }} />
@@ -505,7 +505,7 @@ export default function DemoHero() {
                     <div className="h-1.5 rounded-full overflow-hidden mb-3" style={{ background: 'rgba(255,255,255,0.06)' }}>
                       <motion.div
                         className="h-full rounded-full"
-                        style={{ background: `linear-gradient(90deg,${scoreColor(result.elite_score)},#1d6aff)` }}
+                        style={{ background: `linear-gradient(90deg,${scoreColor(result.elite_score)},#E2440C)` }}
                         initial={{ width: 0 }}
                         animate={{ width: `${result.elite_score}%` }}
                         transition={{ duration: 1.4, delay: 0.5 }}
@@ -520,7 +520,7 @@ export default function DemoHero() {
                       {INSIGHT_KEYS.map(({ key, label, scale }) => {
                         const raw = result.elite_micro_insights?.[key] ?? 0
                         const val = Math.min(100, Math.max(0, Math.round(raw * scale)))
-                        const c   = val >= 70 ? '#00d4ff' : val >= 50 ? '#ff9d00' : '#ff3d3d'
+                        const c   = val >= 70 ? '#FF5B1F' : val >= 50 ? '#ff9d00' : '#ff3d3d'
                         return (
                           <div key={key}>
                             <div className="flex justify-between font-mono text-[9px] mb-1.5">
@@ -572,7 +572,7 @@ export default function DemoHero() {
                       <div className="space-y-3 mb-5">
                         {result.fix_meta.slice(0, 3).map((fault, i) => {
                           const sev = typeof fault.severity === 'string' ? fault.severity : 'info'
-                          const color = sev === 'high' ? '#ff3d3d' : sev === 'medium' ? '#ff9d00' : '#00d4ff'
+                          const color = sev === 'high' ? '#ff3d3d' : sev === 'medium' ? '#ff9d00' : '#FF5B1F'
                           const msg   = typeof fault.message === 'string'
                             ? fault.message
                             : typeof fault === 'string'

@@ -3,14 +3,14 @@ import { motion } from 'framer-motion'
 
 const TESTIMONIALS = [
   {
-    quote: 'I had been playing for 6 years and nobody had ever told me my platform angle was collapsing before contact. VirtusQ caught it in the first analysis. Fixed it in three weeks.',
+    quote: 'I had been playing for 6 years and nobody had ever told me my platform angle was collapsing before contact. Dime caught it in the first analysis. Fixed it in three weeks.',
     name: 'Marcus T.',
     role: 'Outside Hitter · Club AAU',
     score: { before: 61, after: 83 },
     delta: '+22',
   },
   {
-    quote: 'As a coach, I use VirtusQ for every player before we discuss technique. The data ends the argument — it\'s objective, specific, and the athletes actually trust it.',
+    quote: 'As a coach, I use Dime for every player before we discuss technique. The data ends the argument — it\'s objective, specific, and the athletes actually trust it.',
     name: 'Coach Sara W.',
     role: 'Varsity Coach · Edison High School',
     score: { before: 0, after: 0 },
@@ -25,7 +25,7 @@ const TESTIMONIALS = [
     delta: '+21',
   },
   {
-    quote: 'I\'m not technical by nature. But VirtusQ shows me exactly which frame, exactly which joint, exactly what to fix. I finally understand my own mechanics.',
+    quote: 'I\'m not technical by nature. But Dime shows me exactly which frame, exactly which joint, exactly what to fix. I finally understand my own mechanics.',
     name: 'Priya M.',
     role: 'Libero · Select 17U',
     score: { before: 64, after: 86 },
@@ -81,7 +81,7 @@ export default function SocialProof() {
             <motion.div
               key={c.label}
               className="rounded-2xl p-5 text-center"
-              style={{ background: 'rgba(0,212,255,0.04)', border: '1px solid rgba(0,212,255,0.1)' }}
+              style={{ background: 'rgba(255,91,31,0.04)', border: '1px solid rgba(255,91,31,0.1)' }}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -107,7 +107,7 @@ export default function SocialProof() {
               {/* Quote mark */}
               <div
                 className="font-serif font-black mb-4"
-                style={{ fontSize: '48px', lineHeight: 1, color: 'rgba(0,212,255,0.15)', fontFamily: 'Georgia, serif' }}
+                style={{ fontSize: '48px', lineHeight: 1, color: 'rgba(255,91,31,0.15)', fontFamily: 'Georgia, serif' }}
               >
                 "
               </div>
@@ -153,7 +153,7 @@ export default function SocialProof() {
                 >
                   {[
                     { label: 'Before', value: t.score.before, color: 'rgba(255,61,61,0.7)' },
-                    { label: 'After',  value: t.score.after,  color: '#00d4ff' },
+                    { label: 'After',  value: t.score.after,  color: '#FF5B1F' },
                   ].map((s) => (
                     <div key={s.label}>
                       <div className="flex justify-between font-mono text-[9px] mb-1">

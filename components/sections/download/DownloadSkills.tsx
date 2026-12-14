@@ -6,9 +6,9 @@ const SKILLS = [
     key: 'passing',
     label: 'PASSING ANALYSIS',
     title: 'Passing',
-    color: '#00d4ff',
-    accent: 'rgba(0,212,255,0.05)',
-    border: 'rgba(0,212,255,0.14)',
+    color: '#FF5B1F',
+    accent: 'rgba(255,91,31,0.05)',
+    border: 'rgba(255,91,31,0.14)',
     description: 'Every passing rep is broken down frame by frame. The AI tracks how your platform forms, your contact angle, weight distribution, and whether your mechanics are consistent across reps.',
     metrics: [
       { name: 'Platform Angle', desc: 'Are your forearms flat and square to your target?' },
@@ -25,7 +25,7 @@ const SKILLS = [
     color: '#9333ea',
     accent: 'rgba(147,51,234,0.05)',
     border: 'rgba(147,51,234,0.14)',
-    description: 'Setting mechanics are subtle and hard to self-diagnose. VirtusQ reads your hands, wrists, elbows, and hips frame-by-frame to catch breakdowns invisible to the naked eye.',
+    description: 'Setting mechanics are subtle and hard to self-diagnose. Dime reads your hands, wrists, elbows, and hips frame-by-frame to catch breakdowns invisible to the naked eye.',
     metrics: [
       { name: 'Hand Position', desc: 'Are your hands forming correctly above your forehead?' },
       { name: 'Wrist Snap Timing', desc: 'Is your wrist release clean, quick, and consistent?' },
@@ -49,7 +49,7 @@ export default function DownloadSkills() {
             transition={{ duration: 0.5 }}
           >
             <span className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: 'var(--cyan)' }} />
-            What VirtusQ Analyzes
+            What Dime Analyzes
           </motion.div>
 
           <motion.h2
@@ -71,7 +71,7 @@ export default function DownloadSkills() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.14 }}
           >
-            VirtusQ focuses exclusively on passing and setting — the two most coachable, most measurable skills in volleyball. Deep expertise beats shallow breadth.
+            Dime focuses exclusively on passing and setting — the two most coachable, most measurable skills in volleyball. Deep expertise beats shallow breadth.
           </motion.p>
         </div>
 

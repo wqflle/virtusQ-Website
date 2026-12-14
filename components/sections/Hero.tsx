@@ -34,9 +34,9 @@ const BONES: [string, string][] = [
 ]
 
 const METRICS = [
-  { label: 'PLATFORM ANGLE',   value: 92, color: '#00d4ff' },
-  { label: 'CONTACT TIMING',   value: 78, color: '#00d4ff' },
-  { label: 'FOREARM ALIGN',    value: 88, color: '#00d4ff' },
+  { label: 'PLATFORM ANGLE',   value: 92, color: '#FF5B1F' },
+  { label: 'CONTACT TIMING',   value: 78, color: '#FF5B1F' },
+  { label: 'FOREARM ALIGN',    value: 88, color: '#FF5B1F' },
   { label: 'WEIGHT TRANSFER',  value: 71, color: '#ff9d00' },
   { label: 'APPROACH TIMING',  value: 64, color: '#ff3d3d' },
 ]
@@ -88,7 +88,7 @@ function AnalysisPanel() {
         className="absolute rounded-2xl pointer-events-none"
         style={{
           inset: '-1px',
-          background: 'linear-gradient(135deg, rgba(0,212,255,0.35) 0%, rgba(29,106,255,0.18) 55%, rgba(0,212,255,0.04) 100%)',
+          background: 'linear-gradient(135deg, rgba(255,91,31,0.35) 0%, rgba(226,68,12,0.18) 55%, rgba(255,91,31,0.04) 100%)',
           borderRadius: '18px',
         }}
       />
@@ -98,18 +98,18 @@ function AnalysisPanel() {
         style={{
           borderRadius: '16px',
           background: '#04060d',
-          border: '1px solid rgba(0,212,255,0.14)',
+          border: '1px solid rgba(255,91,31,0.14)',
         }}
       >
         {/* ── Header bar ── */}
         <div
           className="flex items-center justify-between px-4 py-3"
-          style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+          style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
         >
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00d4ff] pulse-dot" />
+            <span className="w-2 h-2 rounded-full bg-[#FF5B1F] pulse-dot" />
             <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{ color: 'var(--cyan)' }}>
-              VirtusQ Analysis Engine
+              Dime Analysis Engine
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -131,11 +131,11 @@ function AnalysisPanel() {
           {/* Video frame area */}
           <div
             className="relative overflow-hidden"
-            style={{ width: '100%', maxWidth: '310px', height: '320px', background: '#02040a', flexShrink: 0 }}
+            style={{ width: '100%', maxWidth: '310px', height: '320px', background: '#0b0b0d', flexShrink: 0 }}
           >
             <div
               className="absolute inset-0"
-              style={{ background: 'radial-gradient(ellipse at 50% 35%, rgba(0,212,255,0.05) 0%, transparent 65%)' }}
+              style={{ background: 'radial-gradient(ellipse at 50% 35%, rgba(255,91,31,0.05) 0%, transparent 65%)' }}
             />
 
             {/* Skeleton SVG */}
@@ -144,7 +144,7 @@ function AnalysisPanel() {
                 viewBox="0 0 300 320"
                 className="absolute inset-0 w-full h-full"
                 preserveAspectRatio="xMidYMid meet"
-                style={{ filter: 'drop-shadow(0 0 6px rgba(0,212,255,0.45))' }}
+                style={{ filter: 'drop-shadow(0 0 6px rgba(255,91,31,0.45))' }}
               >
                 {/* Bones */}
                 {BONES.map(([a, b], i) => (
@@ -152,7 +152,7 @@ function AnalysisPanel() {
                     key={`${a}-${b}`}
                     x1={JOINTS[a][0]} y1={JOINTS[a][1]}
                     x2={JOINTS[b][0]} y2={JOINTS[b][1]}
-                    stroke="rgba(0,212,255,0.55)"
+                    stroke="rgba(255,91,31,0.55)"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     initial={{ opacity: 0 }}
@@ -166,7 +166,7 @@ function AnalysisPanel() {
                   <g key={name}>
                     <motion.circle
                       cx={cx} cy={cy} r={4}
-                      fill="#00d4ff"
+                      fill="#FF5B1F"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.055 + 0.12 }}
@@ -174,7 +174,7 @@ function AnalysisPanel() {
                     <motion.circle
                       cx={cx} cy={cy} r={8}
                       fill="none"
-                      stroke="rgba(0,212,255,0.28)"
+                      stroke="rgba(255,91,31,0.28)"
                       strokeWidth="1"
                       animate={{ r: [8, 13, 8], opacity: [0.28, 0, 0.28] }}
                       transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.08 + 0.5, ease: 'easeInOut' }}
@@ -202,11 +202,11 @@ function AnalysisPanel() {
             <div className="scan-line" />
 
             {/* HUD corners */}
-            <div className="absolute top-2.5 left-3 font-mono leading-relaxed" style={{ fontSize: '8px', color: 'rgba(0,212,255,0.45)' }}>
+            <div className="absolute top-2.5 left-3 font-mono leading-relaxed" style={{ fontSize: '8px', color: 'rgba(255,91,31,0.45)' }}>
               <div>EXAMPLE</div>
               <div>PASS ANALYSIS</div>
             </div>
-            <div className="absolute top-2.5 right-3 font-mono text-right leading-relaxed" style={{ fontSize: '8px', color: 'rgba(0,212,255,0.45)' }}>
+            <div className="absolute top-2.5 right-3 font-mono text-right leading-relaxed" style={{ fontSize: '8px', color: 'rgba(255,91,31,0.45)' }}>
               <div>POSE</div>
               <div>TRACKING</div>
             </div>
@@ -239,7 +239,7 @@ function AnalysisPanel() {
             style={{
               flexShrink: 0,
               width: '148px',
-              background: '#060810',
+              background: '#0f0f12',
               borderLeft: '1px solid rgba(255,255,255,0.04)',
             }}
           >
@@ -251,7 +251,7 @@ function AnalysisPanel() {
               <div className="mt-2.5 rounded-full overflow-hidden" style={{ height: '2px', background: 'rgba(255,255,255,0.06)' }}>
                 <motion.div
                   className="h-full rounded-full"
-                  style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+                  style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
                   initial={{ width: 0 }}
                   animate={{ width: `${score}%` }}
                   transition={{ duration: 1.5, delay: 1.3, ease: [0.16, 1, 0.3, 1] }}
@@ -299,12 +299,12 @@ function AnalysisPanel() {
         {/* Progress footer */}
         <div
           className="flex items-center gap-3 px-4 py-2"
-          style={{ background: '#060810', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+          style={{ background: '#0f0f12', borderTop: '1px solid rgba(255,255,255,0.04)' }}
         >
           <div className="flex-1 rounded-full overflow-hidden" style={{ height: '2px', background: 'rgba(255,255,255,0.05)' }}>
             <motion.div
               className="h-full rounded-full"
-              style={{ background: 'linear-gradient(90deg,#00d4ff,#1d6aff)' }}
+              style={{ background: 'linear-gradient(90deg,#FF5B1F,#E2440C)' }}
               initial={{ width: 0 }}
               animate={{ width: '73%' }}
               transition={{ duration: 2.4, delay: 0.7, ease: 'easeInOut' }}
@@ -330,11 +330,11 @@ export default function Hero() {
       <div className="absolute inset-0 grid-bg" />
       <div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 80% 65% at 72% 44%, rgba(0,212,255,0.06) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(ellipse 80% 65% at 72% 44%, rgba(255,91,31,0.06) 0%, transparent 65%)' }}
       />
       <div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 50% 55% at 22% 50%, rgba(29,106,255,0.04) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 50% 55% at 22% 50%, rgba(226,68,12,0.04) 0%, transparent 70%)' }}
       />
 
       <div className="container-max w-full py-20">

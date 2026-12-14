@@ -3,14 +3,14 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Accessibility · VirtusQ',
-  description: 'Our commitment to making VirtusQ usable for everyone.',
+  title: 'Accessibility · Dime',
+  description: 'Our commitment to making Dime usable for everyone.',
   alternates: { canonical: 'https://virtusq.com/accessibility' },
 }
 
 export default function AccessibilityPage() {
   return (
-    <LegalPage title="Accessibility" intro="We want everyone to be able to use VirtusQ. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.">
+    <LegalPage title="Accessibility" intro="We want everyone to be able to use Dime. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.">
       <h2>What we&apos;ve done</h2>
       <ul>
         <li>Text and buttons meet contrast guidelines against our dark background.</li>

@@ -24,7 +24,7 @@ function PhoneShell({ children }: { children: React.ReactNode }) {
           width: '90px', height: '26px', borderRadius: '14px', background: '#000', zIndex: 10,
         }}
       />
-      <div style={{ paddingTop: '46px', height: '100%', background: '#020208' }}>
+      <div style={{ paddingTop: '46px', height: '100%', background: '#0c0c0e' }}>
         {children}
       </div>
     </div>
@@ -35,7 +35,7 @@ function UploadPhone() {
   return (
     <PhoneShell>
       <div style={{ padding: '12px', height: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <div style={{ fontFamily: 'monospace', fontSize: '8px', color: 'rgba(0,212,255,0.7)', letterSpacing: '0.15em' }}>
+        <div style={{ fontFamily: 'monospace', fontSize: '8px', color: 'rgba(255,91,31,0.7)', letterSpacing: '0.15em' }}>
           ANALYSIS ENGINE
         </div>
         <div style={{ display: 'flex', gap: '6px' }}>
@@ -45,9 +45,9 @@ function UploadPhone() {
               style={{
                 flex: 1, padding: '7px 0', borderRadius: '8px', textAlign: 'center',
                 fontFamily: 'monospace', fontSize: '8px', fontWeight: 700,
-                background: i === 0 ? 'rgba(0,212,255,0.1)' : 'rgba(255,255,255,0.04)',
-                border: `1px solid ${i === 0 ? 'rgba(0,212,255,0.25)' : 'rgba(255,255,255,0.06)'}`,
-                color: i === 0 ? '#00d4ff' : 'rgba(255,255,255,0.3)',
+                background: i === 0 ? 'rgba(255,91,31,0.1)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${i === 0 ? 'rgba(255,91,31,0.25)' : 'rgba(255,255,255,0.06)'}`,
+                color: i === 0 ? '#FF5B1F' : 'rgba(255,255,255,0.3)',
               }}
             >
               {s}
@@ -56,17 +56,17 @@ function UploadPhone() {
         </div>
         <div
           style={{
-            flex: 1, borderRadius: '12px', border: '1.5px dashed rgba(0,212,255,0.2)',
-            background: 'rgba(0,212,255,0.02)',
+            flex: 1, borderRadius: '12px', border: '1.5px dashed rgba(255,91,31,0.2)',
+            background: 'rgba(255,91,31,0.02)',
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px',
           }}
         >
           <div style={{
             width: '38px', height: '38px', borderRadius: '10px',
-            background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.15)',
+            background: 'rgba(255,91,31,0.08)', border: '1px solid rgba(255,91,31,0.15)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00d4ff" strokeWidth="2" strokeLinecap="round">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FF5B1F" strokeWidth="2" strokeLinecap="round">
               <polyline points="16 16 12 12 8 16"/>
               <line x1="12" y1="12" x2="12" y2="21"/>
               <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
@@ -76,8 +76,8 @@ function UploadPhone() {
           <span style={{ fontSize: '7px', color: 'rgba(255,255,255,0.2)' }}>MP4 · MOV · AVI</span>
         </div>
         <div style={{
-          padding: '9px', borderRadius: '10px', background: '#00d4ff',
-          textAlign: 'center', fontFamily: 'monospace', fontSize: '9px', fontWeight: 700, color: '#020208',
+          padding: '9px', borderRadius: '10px', background: '#FF5B1F',
+          textAlign: 'center', fontFamily: 'monospace', fontSize: '9px', fontWeight: 700, color: '#0c0c0e',
         }}>
           CHOOSE FILE
         </div>
@@ -104,22 +104,22 @@ function ProcessingPhone() {
     <PhoneShell>
       <div style={{ padding: '12px', height: '100%', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#00d4ff' }} className="pulse-dot" />
-          <span style={{ fontFamily: 'monospace', fontSize: '8px', color: '#00d4ff', letterSpacing: '0.12em' }}>ANALYZING</span>
+          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#FF5B1F' }} className="pulse-dot" />
+          <span style={{ fontFamily: 'monospace', fontSize: '8px', color: '#FF5B1F', letterSpacing: '0.12em' }}>ANALYZING</span>
         </div>
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg viewBox="0 0 100 175" width="85" height="148" style={{ filter: 'drop-shadow(0 0 5px rgba(0,212,255,0.4))' }}>
+          <svg viewBox="0 0 100 175" width="85" height="148" style={{ filter: 'drop-shadow(0 0 5px rgba(255,91,31,0.4))' }}>
             {bones.map(([x1, y1, x2, y2], i) => (
               <motion.line
                 key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-                stroke="rgba(0,212,255,0.5)" strokeWidth="1.5" strokeLinecap="round"
+                stroke="rgba(255,91,31,0.5)" strokeWidth="1.5" strokeLinecap="round"
                 animate={{ opacity: [0.3, 1, 0.3] }}
                 transition={{ duration: 1.8, delay: i * 0.07, repeat: Infinity }}
               />
             ))}
             {joints.map(([cx, cy], i) => (
               <motion.circle
-                key={i} cx={cx} cy={cy} r={2.5} fill="#00d4ff"
+                key={i} cx={cx} cy={cy} r={2.5} fill="#FF5B1F"
                 animate={{ opacity: [0.4, 1, 0.4] }}
                 transition={{ duration: 1.5, delay: i * 0.06, repeat: Infinity }}
               />
@@ -147,7 +147,7 @@ function ProcessingPhone() {
         ))}
         <div style={{ height: '2px', background: 'rgba(255,255,255,0.06)', borderRadius: '1px', overflow: 'hidden' }}>
           <motion.div
-            style={{ height: '100%', background: 'linear-gradient(90deg,#00d4ff,#1d6aff)', borderRadius: '1px' }}
+            style={{ height: '100%', background: 'linear-gradient(90deg,#FF5B1F,#E2440C)', borderRadius: '1px' }}
             initial={{ width: '20%' }}
             animate={{ width: '72%' }}
             transition={{ duration: 3, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
@@ -160,8 +160,8 @@ function ProcessingPhone() {
 
 function ResultsPhone() {
   const metrics = [
-    { l: 'PLATFORM ANGLE', v: 88, c: '#00d4ff' },
-    { l: 'CONTACT TIMING', v: 76, c: '#00d4ff' },
+    { l: 'PLATFORM ANGLE', v: 88, c: '#FF5B1F' },
+    { l: 'CONTACT TIMING', v: 76, c: '#FF5B1F' },
     { l: 'WEIGHT TRANSFER', v: 71, c: '#ff9d00' },
     { l: 'FOREARM STABILITY', v: 64, c: '#ff3d3d' },
   ]
@@ -174,12 +174,12 @@ function ResultsPhone() {
           <span style={{ marginLeft: 'auto', fontFamily: 'monospace', fontSize: '7px', color: 'rgba(255,255,255,0.2)' }}>47s</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '3px' }}>
-          <span style={{ fontSize: '44px', fontWeight: 900, color: '#00d4ff', lineHeight: 1 }}>84</span>
+          <span style={{ fontSize: '44px', fontWeight: 900, color: '#FF5B1F', lineHeight: 1 }}>84</span>
           <span style={{ color: 'rgba(255,255,255,0.25)', fontSize: '12px' }}>/100</span>
         </div>
         <div style={{ height: '2px', background: 'rgba(255,255,255,0.06)', borderRadius: '1px', overflow: 'hidden' }}>
           <motion.div
-            style={{ height: '100%', background: 'linear-gradient(90deg,#00d4ff,#1d6aff)', borderRadius: '1px' }}
+            style={{ height: '100%', background: 'linear-gradient(90deg,#FF5B1F,#E2440C)', borderRadius: '1px' }}
             initial={{ width: 0 }}
             animate={{ width: '84%' }}
             transition={{ duration: 1, delay: 0.3 }}
@@ -218,9 +218,9 @@ function ResultsPhone() {
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            display: 'block', padding: '8px', borderRadius: '9px', background: '#00d4ff',
+            display: 'block', padding: '8px', borderRadius: '9px', background: '#FF5B1F',
             textAlign: 'center', fontFamily: 'monospace', fontSize: '8px', fontWeight: 700,
-            color: '#020208', letterSpacing: '0.08em', textDecoration: 'none',
+            color: '#0c0c0e', letterSpacing: '0.08em', textDecoration: 'none',
           }}
         >
           DOWNLOAD FREE
@@ -241,7 +241,7 @@ export default function DownloadScreenshots() {
     <section className="section-y relative overflow-hidden" style={{ background: 'var(--void)' }}>
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(0,212,255,0.04) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255,91,31,0.04) 0%, transparent 70%)' }}
       />
 
       <div className="container-max">
@@ -289,7 +289,7 @@ export default function DownloadScreenshots() {
               transition={{ duration: 0.8, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
               style={{ transform: i === 1 ? 'translateY(-20px)' : undefined }}
             >
-              <div style={{ boxShadow: i === 1 ? '0 20px 80px rgba(0,212,255,0.18)' : '0 20px 60px rgba(0,0,0,0.5)' }}>
+              <div style={{ boxShadow: i === 1 ? '0 20px 80px rgba(255,91,31,0.18)' : '0 20px 60px rgba(0,0,0,0.5)' }}>
                 {phone}
               </div>
               <div className="text-center">
@@ -314,7 +314,7 @@ export default function DownloadScreenshots() {
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary inline-flex items-center gap-3"
-            style={{ fontSize: '1rem', padding: '1rem 2rem', textDecoration: 'none', boxShadow: '0 0 40px rgba(0,212,255,0.2)' }}
+            style={{ fontSize: '1rem', padding: '1rem 2rem', textDecoration: 'none', boxShadow: '0 0 40px rgba(255,91,31,0.2)' }}
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
               <path d={APPLE_LOGO} />

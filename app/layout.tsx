@@ -7,24 +7,24 @@ import CookieConsent from '@/components/layout/CookieConsent'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://virtusq.com'),
-  title: 'VirtusQ — AI Volleyball Performance Analysis',
+  title: 'Dime: AI volleyball coach for passing and setting',
   description: 'Film a pass or a set on your phone and get a score out of 100, plus the one fix that matters most. AI feedback for volleyball passing and setting.',
   keywords: 'volleyball app, volleyball passing, volleyball setting, volleyball training, AI volleyball coach',
   icons: {
-    icon: '/logo.svg',
-    shortcut: '/logo.svg',
-    apple: '/logo.svg',
+    icon: '/dime-icon.png',
+    shortcut: '/dime-icon.png',
+    apple: '/dime-icon.png',
   },
   openGraph: {
     type: 'website',
     url: 'https://virtusq.com/',
-    title: 'VirtusQ — AI Volleyball Performance Analysis',
+    title: 'Dime: AI volleyball coach for passing and setting',
     description: 'See exactly why your technique breaks down — frame by frame.',
-    images: [{ url: '/logo.svg' }],
+    images: [{ url: '/og.png', width: 1024, height: 500 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VirtusQ — AI Volleyball Performance Analysis',
+    title: 'Dime: AI volleyball coach for passing and setting',
     description: 'See exactly why your technique breaks down — frame by frame.',
   },
   alternates: { canonical: 'https://virtusq.com/' },

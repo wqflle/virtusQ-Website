@@ -30,9 +30,9 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 mb-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="" width={30} height={30} style={{ borderRadius: '6px' }} />
+              <img src="/dime-icon.png" alt="" width={30} height={30} style={{ borderRadius: '6px' }} />
               <span className="font-black text-[17px] tracking-tight text-white" style={{ letterSpacing: '-0.02em' }}>
-                VIRTUSQ
+                DIME
               </span>
             </div>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)', maxWidth: '220px' }}>

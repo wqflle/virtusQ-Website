@@ -2,8 +2,8 @@
 // legalName is the name on the ABN record (sole trader).
 // TODO(owner): confirm the support email before launch.
 export const BUSINESS = {
-  tradingName: 'VirtusQ',
-  appName: 'VirtusQ',
+  tradingName: 'Dime',
+  appName: 'Dime',
   legalName: 'Orgil Dorjpurev',
   abn: '27 958 310 326',
   location: 'Canberra, ACT, Australia',

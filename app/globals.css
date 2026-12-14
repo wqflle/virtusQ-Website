@@ -2,22 +2,22 @@
 
 /* ── Design Tokens ── */
 :root {
-  --void:         #020208;
-  --surface:      #08090f;
-  --surface-up:   #0d0f18;
-  --surface-high: #12151f;
-  --cyan:         #00d4ff;
-  --cyan-dim:     rgba(0, 212, 255, 0.10);
-  --cyan-glow:    rgba(0, 212, 255, 0.25);
-  --blue:         #1d6aff;
+  --void:         #0c0c0e;
+  --surface:      #131316;
+  --surface-up:   #19191d;
+  --surface-high: #202025;
+  --cyan:         #FF5B1F;
+  --cyan-dim:     rgba(255, 91, 31, 0.10);
+  --cyan-glow:    rgba(255, 91, 31, 0.25);
+  --blue:         #E2440C;
   --green:        #00e676;
   --red:          #ff3d3d;
   --amber:        #ff9d00;
-  --text:         #f1f5f9;
-  --text-muted:   #94a3b8; /* 7:1+ on --void, WCAG AA */
-  --text-subtle:  #8090a6; /* ~6:1 on --void, was 2:1 */
+  --text:         #F3EFE6;
+  --text-muted:   #a8a29a; /* 7:1+ on --void, WCAG AA */
+  --text-subtle:  #948d84; /* ~6:1 on --void, was 2:1 */
   --border:       rgba(255, 255, 255, 0.055);
-  --border-cyan:  rgba(0, 212, 255, 0.18);
+  --border-cyan:  rgba(255, 91, 31, 0.18);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,7 +37,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 212, 255, 0.25);
+  background: rgba(255, 91, 31, 0.25);
   color: #fff;
 }
 
@@ -69,13 +69,13 @@ body {
 
 /* ── Gradient Text ── */
 .gradient-text {
-  background: linear-gradient(130deg, #00d4ff 0%, #1d6aff 100%);
+  background: linear-gradient(130deg, #FF5B1F 0%, #E2440C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .gradient-text-white {
-  background: linear-gradient(130deg, #ffffff 0%, #94a3b8 100%);
+  background: linear-gradient(130deg, #ffffff 0%, #a8a29a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -118,7 +118,7 @@ body {
   border: 1px solid var(--border);
 }
 .glass-cyan {
-  background: rgba(0, 212, 255, 0.04);
+  background: rgba(255, 91, 31, 0.04);
   backdrop-filter: blur(24px);
   border: 1px solid var(--border-cyan);
 }
@@ -131,11 +131,11 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .card:hover {
-  border-color: rgba(0, 212, 255, 0.15);
-  box-shadow: 0 0 40px rgba(0, 212, 255, 0.06);
+  border-color: rgba(255, 91, 31, 0.15);
+  box-shadow: 0 0 40px rgba(255, 91, 31, 0.06);
 }
 .card-glow {
-  box-shadow: 0 0 0 1px var(--border-cyan), 0 0 40px rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 0 1px var(--border-cyan), 0 0 40px rgba(255, 91, 31, 0.08);
 }
 
 /* ── Badge ── */
@@ -166,7 +166,7 @@ body {
   font-size: 0.9rem;
   letter-spacing: 0.01em;
   background: var(--cyan);
-  color: #020208;
+  color: #0c0c0e;
   border: none;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
@@ -174,7 +174,7 @@ body {
 }
 .btn-primary:hover {
   background: #fff;
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 30px rgba(255, 91, 31, 0.4);
   transform: translateY(-1px);
 }
 .btn-secondary {
@@ -214,7 +214,7 @@ body {
 }
 .btn-outline-cyan:hover {
   background: var(--cyan-dim);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 20px rgba(255, 91, 31, 0.15);
   transform: translateY(-1px);
 }
 
@@ -226,7 +226,7 @@ body {
   background-size: 56px 56px;
 }
 .dots-bg {
-  background-image: radial-gradient(rgba(0, 212, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 91, 31, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -242,8 +242,8 @@ body {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(0,212,255,0.9) 50%, transparent 100%);
-  box-shadow: 0 0 16px rgba(0,212,255,0.7), 0 0 40px rgba(0,212,255,0.3);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,91,31,0.9) 50%, transparent 100%);
+  box-shadow: 0 0 16px rgba(255,91,31,0.7), 0 0 40px rgba(255,91,31,0.3);
   animation: scanDown 3.2s ease-in-out infinite;
   pointer-events: none;
   z-index: 10;
@@ -265,15 +265,15 @@ body {
 
 /* ── Glow ring ── */
 @keyframes glowRing {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0); }
-  50%       { box-shadow: 0 0 0 8px rgba(0,212,255,0.08); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,91,31,0); }
+  50%       { box-shadow: 0 0 0 8px rgba(255,91,31,0.08); }
 }
 .glow-ring { animation: glowRing 3s ease-in-out infinite; }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.25); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(255,91,31,0.25); border-radius: 2px; }
 
 /* ── Mono font ── */
 .font-mono {
@@ -289,7 +289,7 @@ body {
 
 /* ── Accessibility ── */
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
-.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; padding: .75rem 1rem; background: #fff; color: #020208; font-weight: 700; border-radius: 8px; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; padding: .75rem 1rem; background: #fff; color: #0c0c0e; font-weight: 700; border-radius: 8px; }
 .skip-link:focus { top: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -303,7 +303,7 @@ body {
 .legal-meta { font-size: .8rem; color: var(--text-subtle); }
 .legal-intro { font-size: 1.1rem; color: var(--text); line-height: 1.7; margin-bottom: 2rem; }
 .legal-body h2 { font-size: 1.25rem; font-weight: 800; color: #fff; margin: 2.25rem 0 .75rem; }
-.legal-body p, .legal-body li { color: #cbd5e1; line-height: 1.75; font-size: 1rem; }
+.legal-body p, .legal-body li { color: #d6d0c6; line-height: 1.75; font-size: 1rem; }
 .legal-body p { margin: 0 0 1rem; }
 .legal-body ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
 .legal-body ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1rem; }
@@ -312,7 +312,7 @@ body {
 .legal code { font-size: .85em; background: rgba(255,255,255,.06); padding: .1rem .35rem; border-radius: 4px; }
 
 /* ── Cookie banner ── */
-.cookie-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 500; max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; background: #0d0f18; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.cookie-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 500; max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; background: #19191d; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
 .cookie-title { color: #fff; font-weight: 700; margin-bottom: .25rem; }
-.cookie-desc { color: #cbd5e1; font-size: .875rem; line-height: 1.5; max-width: 440px; }
+.cookie-desc { color: #d6d0c6; font-size: .875rem; line-height: 1.5; max-width: 440px; }
 .cookie-actions { display: flex; gap: .6rem; flex-wrap: wrap; }

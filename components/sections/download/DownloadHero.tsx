@@ -18,7 +18,7 @@ function AppStoreBadge() {
         borderRadius: '14px',
         padding: '12px 22px',
         textDecoration: 'none',
-        boxShadow: '0 0 30px rgba(0,212,255,0.12)',
+        boxShadow: '0 0 30px rgba(255,91,31,0.12)',
       }}
       whileHover={{ scale: 1.03 }}
       transition={{ duration: 0.15 }}
@@ -40,8 +40,8 @@ function AppStoreBadge() {
 
 function PhoneMockup() {
   const metrics = [
-    { label: 'PLATFORM ANGLE', val: 88, color: '#00d4ff' },
-    { label: 'CONTACT TIMING', val: 76, color: '#00d4ff' },
+    { label: 'PLATFORM ANGLE', val: 88, color: '#FF5B1F' },
+    { label: 'CONTACT TIMING', val: 76, color: '#FF5B1F' },
     { label: 'WEIGHT TRANSFER', val: 71, color: '#ff9d00' },
     { label: 'FOREARM STABILITY', val: 64, color: '#ff3d3d' },
   ]
@@ -52,7 +52,7 @@ function PhoneMockup() {
         className="absolute pointer-events-none"
         style={{
           inset: '-60px',
-          background: 'radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,212,255,0.12) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse 70% 70% at 50% 50%, rgba(255,91,31,0.12) 0%, transparent 65%)',
         }}
       />
       <div
@@ -73,7 +73,7 @@ function PhoneMockup() {
             width: '115px', height: '32px', borderRadius: '20px', background: '#000', zIndex: 10,
           }}
         />
-        <div style={{ paddingTop: '56px', height: '100%', display: 'flex', flexDirection: 'column', background: '#020208' }}>
+        <div style={{ paddingTop: '56px', height: '100%', display: 'flex', flexDirection: 'column', background: '#0c0c0e' }}>
           <div
             style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -96,7 +96,7 @@ function PhoneMockup() {
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '8px' }}>
                 <motion.span
-                  style={{ fontSize: '58px', fontWeight: 900, color: '#00d4ff', lineHeight: 1 }}
+                  style={{ fontSize: '58px', fontWeight: 900, color: '#FF5B1F', lineHeight: 1 }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.6, delay: 0.8 }}
@@ -107,7 +107,7 @@ function PhoneMockup() {
               </div>
               <div style={{ height: '3px', background: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden' }}>
                 <motion.div
-                  style={{ height: '100%', background: 'linear-gradient(90deg, #00d4ff 0%, #1d6aff 100%)', borderRadius: '2px' }}
+                  style={{ height: '100%', background: 'linear-gradient(90deg, #FF5B1F 0%, #E2440C 100%)', borderRadius: '2px' }}
                   initial={{ width: 0 }}
                   animate={{ width: '84%' }}
                   transition={{ duration: 1.2, delay: 1 }}
@@ -169,7 +169,7 @@ export default function DownloadHero() {
       <div className="absolute inset-0 grid-bg" />
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 65% 55% at 62% 48%, rgba(0,212,255,0.06) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(ellipse 65% 55% at 62% 48%, rgba(255,91,31,0.06) 0%, transparent 65%)' }}
       />
 
       <div className="container-max">

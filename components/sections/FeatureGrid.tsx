@@ -121,8 +121,8 @@ export default function FeatureGrid() {
                     style={{
                       width: '46px',
                       height: '46px',
-                      background: 'rgba(0,212,255,0.08)',
-                      border: '1px solid rgba(0,212,255,0.16)',
+                      background: 'rgba(255,91,31,0.08)',
+                      border: '1px solid rgba(255,91,31,0.16)',
                     }}
                   >
                     <Icon size={20} style={{ color: 'var(--cyan)' }} />
@@ -168,9 +168,9 @@ export default function FeatureGrid() {
           <motion.div
             className="card p-6 flex flex-col justify-between"
             style={{
-              background: 'rgba(0,212,255,0.04)',
-              border: '1px solid rgba(0,212,255,0.18)',
-              boxShadow: '0 0 40px rgba(0,212,255,0.05)',
+              background: 'rgba(255,91,31,0.04)',
+              border: '1px solid rgba(255,91,31,0.18)',
+              boxShadow: '0 0 40px rgba(255,91,31,0.05)',
             }}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}

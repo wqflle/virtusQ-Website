@@ -6,7 +6,7 @@ import FeatureGrid from '@/components/sections/FeatureGrid'
 import FinalCTA from '@/components/sections/FinalCTA'
 
 export const metadata: Metadata = {
-  title: 'Features — VirtusQ',
+  title: 'Features — Dime',
   description: 'Frame-by-frame biomechanics analysis, AI performance scoring, position-specific coaching, and progress tracking for volleyball athletes.',
 }
 

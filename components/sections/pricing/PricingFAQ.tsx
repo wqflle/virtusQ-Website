@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: 'Which phones does it work on?',
-    a: 'VirtusQ is on iPhone now, with Android coming soon. Your results are saved to your account.',
+    a: 'Dime is on iPhone now, with Android coming soon. Your results are saved to your account.',
   },
   {
     q: 'Do you store my videos?',
@@ -86,8 +86,8 @@ export default function PricingFAQ() {
                   style={{
                     width: '28px',
                     height: '28px',
-                    background: open === i ? 'rgba(0,212,255,0.12)' : 'rgba(255,255,255,0.05)',
-                    border: open === i ? '1px solid rgba(0,212,255,0.2)' : '1px solid rgba(255,255,255,0.07)',
+                    background: open === i ? 'rgba(255,91,31,0.12)' : 'rgba(255,255,255,0.05)',
+                    border: open === i ? '1px solid rgba(255,91,31,0.2)' : '1px solid rgba(255,255,255,0.07)',
                     color: open === i ? 'var(--cyan)' : 'var(--text-muted)',
                     transition: 'all 0.2s',
                   }}

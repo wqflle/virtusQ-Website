@@ -4,8 +4,8 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Privacy policy · VirtusQ',
-  description: 'How VirtusQ collects, uses, shares and protects your personal information.',
+  title: 'Privacy policy · Dime',
+  description: 'How Dime collects, uses, shares and protects your personal information.',
   alternates: { canonical: 'https://virtusq.com/privacy' },
 }
 
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      intro={`This policy explains how ${BUSINESS.tradingName} (ABN ${BUSINESS.abn}, "we", "us") handles your personal information when you use the VirtusQ app and this website. We follow the Australian Privacy Principles in the Privacy Act 1988 (Cth).`}
+      intro={`This policy explains how ${BUSINESS.tradingName} (ABN ${BUSINESS.abn}, "we", "us") handles your personal information when you use the Dime app and this website. We follow the Australian Privacy Principles in the Privacy Act 1988 (Cth).`}
     >
       <h2>The short version</h2>
       <ul>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
       <p>When you upload a clip, it&apos;s sent to our servers, analysed, and the results are saved to your account. In the app you can choose whether to help improve our AI. If you say yes, some clips and their results may be kept to train and test our models. If you say no, your clips aren&apos;t kept for training. You can change this choice in the app at any time.</p>
 
       <h2>Who we share it with</h2>
-      <p>We don&apos;t sell or rent personal information. We share it only with service providers who help us run VirtusQ, and only for that purpose:</p>
+      <p>We don&apos;t sell or rent personal information. We share it only with service providers who help us run Dime, and only for that purpose:</p>
       <ul>
         <li>Google Firebase (sign-in)</li>
         <li>Apple and Google (app stores and payments), and RevenueCat (subscription management)</li>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
       <p>Most of our providers store data outside Australia, mainly in the United States. We choose providers that protect information to a standard similar to the Australian Privacy Principles.</p>
 
       <h2>Children and teens</h2>
-      <p>VirtusQ is for players aged 13 and over. If you&apos;re under 18, please get a parent or guardian&apos;s permission before you use the app or buy a subscription. We don&apos;t knowingly collect information from children under 13. If you think a child under 13 has used VirtusQ, contact us and we&apos;ll delete their information.</p>
+      <p>Dime is for players aged 13 and over. If you&apos;re under 18, please get a parent or guardian&apos;s permission before you use the app or buy a subscription. We don&apos;t knowingly collect information from children under 13. If you think a child under 13 has used Dime, contact us and we&apos;ll delete their information.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep your information while your account is active. If you delete your account, we delete or de-identify your personal information within a reasonable time, unless we must keep it to meet a legal obligation. Apple, Google and RevenueCat keep their own purchase records under their policies.</p>

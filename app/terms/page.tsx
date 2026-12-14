@@ -4,8 +4,8 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Terms of use · VirtusQ',
-  description: 'The terms for using the VirtusQ app and website.',
+  title: 'Terms of use · Dime',
+  description: 'The terms for using the Dime app and website.',
   alternates: { canonical: 'https://virtusq.com/terms' },
 }
 
@@ -13,9 +13,9 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of use"
-      intro={`These terms apply when you use the VirtusQ app or website, which are provided by ${BUSINESS.legalName} (ABN ${BUSINESS.abn}). By using VirtusQ, you agree to them.`}
+      intro={`These terms apply when you use the Dime app or website, which are provided by ${BUSINESS.legalName} (ABN ${BUSINESS.abn}). By using Dime, you agree to them.`}
     >
-      <h2>Who can use VirtusQ</h2>
+      <h2>Who can use Dime</h2>
       <p>You must be 13 or older. If you&apos;re under 18, you need permission from a parent or guardian, and they should read these terms with you. A parent or guardian must agree to any purchase made by someone under 18.</p>
 
       <h2>Your account</h2>
@@ -41,19 +41,19 @@ export default function TermsPage() {
       </ul>
 
       <h2>Fair use</h2>
-      <p>Don&apos;t misuse VirtusQ. That includes reverse-engineering it, getting around usage limits, scraping data, using bots, or interfering with other users. We may suspend or close accounts that break these terms.</p>
+      <p>Don&apos;t misuse Dime. That includes reverse-engineering it, getting around usage limits, scraping data, using bots, or interfering with other users. We may suspend or close accounts that break these terms.</p>
 
       <h2>Leaderboards and clubs</h2>
       <p>Choose a username that isn&apos;t offensive and doesn&apos;t impersonate anyone. We may remove usernames or entries that break these terms.</p>
 
       <h2>Our content</h2>
-      <p>The app, website, branding, drills and software belong to us. You may use them only to use VirtusQ for your own training.</p>
+      <p>The app, website, branding, drills and software belong to us. You may use them only to use Dime for your own training.</p>
 
       <h2>Your rights under Australian Consumer Law</h2>
       <p>Nothing in these terms excludes, restricts or changes any rights or remedies you have under the Australian Consumer Law or other laws that can&apos;t be excluded. Subject to those rights, and to the extent the law allows, we aren&apos;t liable for indirect or consequential loss, and our total liability to you is limited to resupplying the service or the amount you paid us in the 12 months before the claim.</p>
 
       <h2>Changes and ending</h2>
-      <p>We may update these terms. If a change matters, we&apos;ll tell you in the app before it applies. You can stop using VirtusQ and delete your account at any time.</p>
+      <p>We may update these terms. If a change matters, we&apos;ll tell you in the app before it applies. You can stop using Dime and delete your account at any time.</p>
 
       <h2>Governing law</h2>
       <p>These terms are governed by the laws of the Australian Capital Territory, Australia.</p>

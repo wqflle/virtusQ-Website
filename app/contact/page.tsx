@@ -4,8 +4,8 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Contact · VirtusQ',
-  description: 'Contact VirtusQ for support, clubs, privacy or account requests.',
+  title: 'Contact · Dime',
+  description: 'Contact Dime for support, clubs, privacy or account requests.',
   alternates: { canonical: 'https://virtusq.com/contact' },
 }
 
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <p>Include your account email and, for app problems, your phone model and app version.</p>
 
       <h2>Clubs and coaches</h2>
-      <p>Want VirtusQ for your team? Email us with your club name and roughly how many players you have.</p>
+      <p>Want Dime for your team? Email us with your club name and roughly how many players you have.</p>
 
       <h2>Privacy and accounts</h2>
       <ul>
@@ -27,7 +27,7 @@ export default function ContactPage() {
 
       <h2>Business details</h2>
       <ul>
-        <li>Trading name: {BUSINESS.tradingName}</li>
+        <li>Trading name: {BUSINESS.tradingName} (previously VirtusQ)</li>
         <li>Owner (sole trader): {BUSINESS.legalName}</li>
         <li>ABN: {BUSINESS.abn}</li>
         <li>Location: {BUSINESS.location}</li>

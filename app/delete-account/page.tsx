@@ -4,17 +4,17 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Delete your account · VirtusQ',
-  description: 'How to delete your VirtusQ account and data.',
+  title: 'Delete your account · Dime',
+  description: 'How to delete your Dime account and data.',
   alternates: { canonical: 'https://virtusq.com/delete-account' },
 }
 
 export default function DeleteAccountPage() {
   return (
-    <LegalPage title="Delete your account" intro="You can delete your VirtusQ account and its data at any time.">
+    <LegalPage title="Delete your account" intro="You can delete your Dime account and its data at any time.">
       <h2>In the app (fastest)</h2>
       <ol>
-        <li>Open VirtusQ and go to your Profile.</li>
+        <li>Open Dime and go to your Profile.</li>
         <li>Open Settings, then Privacy.</li>
         <li>Tap &quot;Delete account permanently&quot; and confirm.</li>
       </ol>

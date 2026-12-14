@@ -7,7 +7,7 @@ export default function FinalCTA() {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ padding: '9rem 0', background: '#020208' }}
+      style={{ padding: '9rem 0', background: '#0c0c0e' }}
     >
       {/* Grid */}
       <div className="absolute inset-0 grid-bg opacity-60" />
@@ -15,7 +15,7 @@ export default function FinalCTA() {
       {/* Glow center */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 65% 60% at 50% 50%, rgba(0,212,255,0.07) 0%, rgba(29,106,255,0.04) 50%, transparent 80%)' }}
+        style={{ background: 'radial-gradient(ellipse 65% 60% at 50% 50%, rgba(255,91,31,0.07) 0%, rgba(226,68,12,0.04) 50%, transparent 80%)' }}
       />
 
       {/* Scan line */}
@@ -35,10 +35,10 @@ export default function FinalCTA() {
             ...pos,
             width: '20px',
             height: '20px',
-            borderTop: i < 2 ? '1px solid rgba(0,212,255,0.2)' : 'none',
-            borderBottom: i >= 2 ? '1px solid rgba(0,212,255,0.2)' : 'none',
-            borderLeft: i % 2 === 0 ? '1px solid rgba(0,212,255,0.2)' : 'none',
-            borderRight: i % 2 !== 0 ? '1px solid rgba(0,212,255,0.2)' : 'none',
+            borderTop: i < 2 ? '1px solid rgba(255,91,31,0.2)' : 'none',
+            borderBottom: i >= 2 ? '1px solid rgba(255,91,31,0.2)' : 'none',
+            borderLeft: i % 2 === 0 ? '1px solid rgba(255,91,31,0.2)' : 'none',
+            borderRight: i % 2 !== 0 ? '1px solid rgba(255,91,31,0.2)' : 'none',
           }}
         />
       ))}
@@ -95,7 +95,7 @@ export default function FinalCTA() {
             style={{
               fontSize: '1rem',
               padding: '1rem 2rem',
-              boxShadow: '0 0 40px rgba(0,212,255,0.25)',
+              boxShadow: '0 0 40px rgba(255,91,31,0.25)',
             }}
           >
             Download the App — Free

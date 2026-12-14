@@ -3,7 +3,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import CookieSettingsButton from '@/components/layout/CookieSettingsButton'
 
 export const metadata: Metadata = {
-  title: 'Cookie policy · VirtusQ',
+  title: 'Cookie policy · Dime',
   description: 'What this website stores on your device and why.',
   alternates: { canonical: 'https://virtusq.com/cookies' },
 }
@@ -21,7 +21,7 @@ export default function CookiesPage() {
       <p>The website doesn&apos;t run analytics at the moment. If we add it, it will only load if you choose &quot;Allow analytics&quot;, and we&apos;ll list the provider here first.</p>
 
       <h2>The app</h2>
-      <p>The VirtusQ app doesn&apos;t use browser cookies. How the app handles data is explained in our privacy policy.</p>
+      <p>The Dime app doesn&apos;t use browser cookies. How the app handles data is explained in our privacy policy.</p>
 
       <h2>Change your choice</h2>
       <p>You can change your choice at any time:</p>

@@ -66,7 +66,7 @@ export default function AIEngine() {
       {/* Cyan ambiance */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0,212,255,0.035) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(255,91,31,0.035) 0%, transparent 70%)' }}
       />
 
       <div className="container-max">
@@ -120,8 +120,8 @@ export default function AIEngine() {
               className="relative rounded-2xl overflow-hidden mx-auto"
               style={{
                 maxWidth: '420px',
-                background: '#050710',
-                border: '1px solid rgba(0,212,255,0.12)',
+                background: '#0e0e11',
+                border: '1px solid rgba(255,91,31,0.12)',
               }}
             >
               {/* Scan line */}
@@ -130,7 +130,7 @@ export default function AIEngine() {
               {/* Header */}
               <div
                 className="flex items-center justify-between px-4 py-3"
-                style={{ background: '#060810', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                style={{ background: '#0f0f12', borderBottom: '1px solid rgba(255,255,255,0.04)' }}
               >
                 <span className="font-mono text-[9px] tracking-[0.2em]" style={{ color: 'var(--cyan)' }}>
                   JOINT TRACKING ACTIVE
@@ -146,7 +146,7 @@ export default function AIEngine() {
                 <svg
                   viewBox="0 0 400 440"
                   className="w-full"
-                  style={{ filter: 'drop-shadow(0 0 8px rgba(0,212,255,0.35))' }}
+                  style={{ filter: 'drop-shadow(0 0 8px rgba(255,91,31,0.35))' }}
                 >
                   {/* Bones */}
                   {BONES.map(([a, b], i) => (
@@ -154,7 +154,7 @@ export default function AIEngine() {
                       key={`${a}-${b}`}
                       x1={JOINTS[a][0]} y1={JOINTS[a][1]}
                       x2={JOINTS[b][0]} y2={JOINTS[b][1]}
-                      stroke="rgba(0,212,255,0.4)"
+                      stroke="rgba(255,91,31,0.4)"
                       strokeWidth="2"
                       strokeLinecap="round"
                       initial={{ opacity: 0 }}
@@ -169,7 +169,7 @@ export default function AIEngine() {
                     <g key={name}>
                       <motion.circle
                         cx={cx} cy={cy} r={6}
-                        fill="#00d4ff"
+                        fill="#FF5B1F"
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
@@ -178,7 +178,7 @@ export default function AIEngine() {
                       <motion.circle
                         cx={cx} cy={cy} r={11}
                         fill="none"
-                        stroke="rgba(0,212,255,0.2)"
+                        stroke="rgba(255,91,31,0.2)"
                         strokeWidth="1.5"
                         animate={{ r: [11, 17, 11], opacity: [0.2, 0, 0.2] }}
                         transition={{ duration: 2.8, repeat: Infinity, delay: i * 0.1 + 0.4 }}
@@ -197,7 +197,7 @@ export default function AIEngine() {
                     >
                       <text
                         x={jl.x} y={jl.y}
-                        fill="rgba(0,212,255,0.55)"
+                        fill="rgba(255,91,31,0.55)"
                         style={{ fontFamily: 'monospace', fontSize: '8px', fontWeight: 600 }}
                         textAnchor="middle"
                       >

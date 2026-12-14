@@ -17,7 +17,7 @@ export default function FeaturesHero() {
       <div className="absolute inset-0 grid-bg opacity-50" />
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(0,212,255,0.055) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255,91,31,0.055) 0%, transparent 65%)' }}
       />
 
       <div className="container-max relative">
@@ -49,7 +49,7 @@ export default function FeaturesHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.14 }}
           >
-            VirtusQ is not a dashboard with features you ignore. It is a precision system calibrated around one outcome: measurable technical progress, tracked over time.
+            Dime is not a dashboard with features you ignore. It is a precision system calibrated around one outcome: measurable technical progress, tracked over time.
           </motion.p>
 
           {/* Stats */}
@@ -63,7 +63,7 @@ export default function FeaturesHero() {
               <motion.div
                 key={s.label}
                 className="rounded-2xl py-5 px-4 text-center"
-                style={{ background: 'rgba(0,212,255,0.04)', border: '1px solid rgba(0,212,255,0.1)' }}
+                style={{ background: 'rgba(255,91,31,0.04)', border: '1px solid rgba(255,91,31,0.1)' }}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.28 + i * 0.07 }}

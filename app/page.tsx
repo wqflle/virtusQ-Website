@@ -1,4 +1,5 @@
 import Hero from '@/components/sections/Hero'
+import AppScreens from '@/components/sections/AppScreens'
 import ProblemSection from '@/components/sections/ProblemSection'
 import HowItWorks from '@/components/sections/HowItWorks'
 import AIEngine from '@/components/sections/AIEngine'
@@ -11,6 +12,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AppScreens />
       <ProblemSection />
       <HowItWorks />
       <AIEngine />

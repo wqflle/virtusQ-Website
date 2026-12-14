@@ -10,7 +10,7 @@ export default function PricingHero() {
       <div className="absolute inset-0 grid-bg opacity-50" />
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(0,212,255,0.055) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255,91,31,0.055) 0%, transparent 65%)' }}
       />
 
       <div className="container-narrow text-center relative">
