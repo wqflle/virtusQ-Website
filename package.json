@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "framer-motion": "^12.34.0",
     "lucide-react": "^0.564.0",
     "next": "^15.5.12",

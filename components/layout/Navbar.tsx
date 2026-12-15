@@ -30,7 +30,7 @@ export default function Navbar() {
         right: 0,
         zIndex: 200,
         transition: 'background 0.3s, border-color 0.3s, backdrop-filter 0.3s',
-        background: scrolled ? 'rgba(2,2,8,0.85)' : 'transparent',
+        background: scrolled ? 'rgba(13,35,82,0.92)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
         borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
       }}

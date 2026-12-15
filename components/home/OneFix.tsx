@@ -1,0 +1,142 @@
+'use client'
+import { useEffect, useRef, useState } from 'react'
+
+// Real cues from Dime's fix library. All of them are good advice; the
+// point is that you only get the one that matters for your rep.
+const CUES = [
+  'Get your hips lower.',
+  'Thumbs together, arms straight.',
+  'Keep your wrists level.',
+  'Move your feet first.',
+  'Keep your shoulders square.',
+  'No swing, no scoop.',
+  'Widen your base.',
+  'Take the ball higher.',
+  'Hands up before the ball arrives.',
+  'Stop before you release.',
+  'Load your legs, then drive.',
+  'Same toss, every time.',
+]
+const KEEP = 3 // "Move your feet first."
+
+type Particle = { x: number; y: number; vx: number; vy: number; delay: number; life: number }
+
+export default function OneFix() {
+  const box = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const items = useRef<(HTMLLIElement | null)[]>([])
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    const root = box.current, cv = canvas.current
+    if (!root || !cv) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    let fired = false
+
+    const burst = () => {
+      if (fired) return
+      fired = true
+      if (reduce) { setDone(true); return }
+
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      const rb = root.getBoundingClientRect()
+      cv.width = Math.round(rb.width * dpr)
+      cv.height = Math.round(rb.height * dpr)
+      const ctx = cv.getContext('2d')!
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      // Rasterise each line exactly where it sits, then turn its pixels into particles.
+      const parts: Particle[] = []
+      const scratch = document.createElement('canvas')
+      const sctx = scratch.getContext('2d', { willReadFrequently: true })!
+      let color = '#13306E'
+      items.current.forEach((li, i) => {
+        if (!li || i === KEEP) return
+        const r = li.getBoundingClientRect()
+        const cs = getComputedStyle(li)
+        color = cs.color
+        scratch.width = Math.ceil(r.width); scratch.height = Math.ceil(r.height)
+        sctx.clearRect(0, 0, scratch.width, scratch.height)
+        // Canvas font shorthand can't take a % width, so set it separately.
+        sctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+        ;(sctx as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = 'semi-expanded'
+        sctx.textBaseline = 'middle'
+        sctx.fillStyle = '#000'
+        sctx.fillText(li.textContent || '', 0, scratch.height / 2)
+        const data = sctx.getImageData(0, 0, scratch.width, scratch.height).data
+        const step = 3
+        const ox = r.left - rb.left, oy = r.top - rb.top
+        for (let y = 0; y < scratch.height; y += step) {
+          for (let x = 0; x < scratch.width; x += step) {
+            if (data[(y * scratch.width + x) * 4 + 3] > 120) {
+              parts.push({
+                x: ox + x, y: oy + y,
+                vx: 0.6 + Math.random() * 2.2,
+                vy: -0.4 - Math.random() * 1.4,
+                // Each line goes left to right, lines one after another.
+                delay: i * 70 + (x / scratch.width) * 420 + Math.random() * 80,
+                life: 1,
+              })
+            }
+          }
+        }
+      })
+      setDone(true) // hides the DOM lines; the particles take their place
+
+      const start = performance.now()
+      const tick = (now: number) => {
+        const t = now - start
+        ctx.clearRect(0, 0, rb.width, rb.height)
+        ctx.fillStyle = color
+        let alive = 0
+        for (const p of parts) {
+          if (t < p.delay) { ctx.globalAlpha = 1; ctx.fillRect(p.x, p.y, 2.2, 2.2); alive++; continue }
+          p.vx += (Math.random() - 0.3) * 0.25
+          p.vy -= 0.04
+          p.x += p.vx; p.y += p.vy
+          p.life -= 0.018
+          if (p.life <= 0) continue
+          alive++
+          ctx.globalAlpha = p.life
+          ctx.fillRect(p.x, p.y, 2.2 * p.life + 0.6, 2.2 * p.life + 0.6)
+        }
+        ctx.globalAlpha = 1
+        if (alive) raf = requestAnimationFrame(tick)
+        else ctx.clearRect(0, 0, rb.width, rb.height)
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    // Let people read the whole list for a beat, then break it apart.
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && e.intersectionRatio > 0.7) { if (!timer) timer = setTimeout(burst, 1100) }
+      else if (!fired) { clearTimeout(timer); timer = undefined }
+    }, { threshold: [0, 0.7, 0.9] })
+    io.observe(root)
+    return () => { io.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf) }
+  }, [])
+
+  return (
+    <section className="onefix" aria-labelledby="onefix-title">
+      <div className="container-max">
+        <h2 id="onefix-title" className="h-section">One fix. Not twenty.</h2>
+        <p className="lede onefix-lede">
+          Most feedback is a list. Dime looks across all your reps, finds the fault that keeps coming
+          back, and gives you that one thing with a drill for it.
+        </p>
+        <div ref={box} className={`onefix-wall${done ? ' is-done' : ''}`}>
+          <canvas ref={canvas} className="onefix-canvas" aria-hidden="true" />
+          <ul>
+            {CUES.map((c, i) => (
+              <li key={c} ref={(el) => { items.current[i] = el }} className={i === KEEP ? 'keep' : undefined}>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}

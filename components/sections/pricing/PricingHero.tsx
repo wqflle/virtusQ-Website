@@ -41,7 +41,7 @@ export default function PricingHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.14 }}
         >
-          No lock-in. No annual commitments. Cancel any plan at any time. Your first two analyses are always free.
+          No lock-in. No annual commitments. Cancel any plan at any time. Your first three analyses are free.
         </motion.p>
 
         {/* Trust indicators */}
