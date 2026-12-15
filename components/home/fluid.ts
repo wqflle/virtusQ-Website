@@ -87,6 +87,8 @@ export type Fluid = {
   splat: (x: number, y: number, dx: number, dy: number) => void
   frame: (dt: number) => void
   destroy: () => void
+  /** Lower the cost per frame. Returns false when there is nothing left to cut. */
+  degrade: () => boolean
 }
 
 export function createFluid(canvas: HTMLCanvasElement): Fluid | null {
@@ -157,6 +159,8 @@ export function createFluid(canvas: HTMLCanvasElement): Fluid | null {
 
   let vel: Double, dye: Double, pres: Double, div: FBO
   let simW = 0, simH = 0, dyeW = 0, dyeH = 0
+  let pressureIters = 18
+  let simScale = 1
   const topTex = gl.createTexture()!, botTex = gl.createTexture()!
 
   const setupTex = (t: WebGLTexture) => {
@@ -170,8 +174,8 @@ export function createFluid(canvas: HTMLCanvasElement): Fluid | null {
 
   const resize = () => {
     const aspect = canvas.width / Math.max(1, canvas.height)
-    simH = 128; simW = Math.round(simH * aspect)
-    dyeH = 384; dyeW = Math.round(dyeH * aspect)
+    simH = Math.round(128 * simScale); simW = Math.round(simH * aspect)
+    dyeH = Math.round(384 * simScale); dyeW = Math.round(dyeH * aspect)
     vel = makeDouble(simW, simH, gl.RG32F, gl.RG)
     pres = makeDouble(simW, simH, gl.R32F, gl.RED)
     div = makeFBO(simW, simH, gl.R32F, gl.RED)
@@ -232,7 +236,7 @@ export function createFluid(canvas: HTMLCanvasElement): Fluid | null {
       gl.useProgram(progs.pressure.p); u = progs.pressure.u
       gl.uniform2f(u.uTexel, 1 / simW, 1 / simH)
       bindTex(1, div.tex, u.uDiv)
-      for (let i = 0; i < 18; i++) { bindTex(0, pres.read.tex, u.uP); blit(pres.write); pres.swap() }
+      for (let i = 0; i < pressureIters; i++) { bindTex(0, pres.read.tex, u.uP); blit(pres.write); pres.swap() }
       // Subtract gradient.
       gl.useProgram(progs.grad.p); u = progs.grad.u
       gl.uniform2f(u.uTexel, 1 / simW, 1 / simH)
@@ -253,6 +257,11 @@ export function createFluid(canvas: HTMLCanvasElement): Fluid | null {
     },
     destroy() {
       gl.getExtension('WEBGL_lose_context')?.loseContext()
+    },
+    degrade() {
+      if (pressureIters > 8) { pressureIters = 8; return true }
+      if (simScale > 0.6) { simScale = 0.6; this.resize(); return true }
+      return false
     },
   }
 }

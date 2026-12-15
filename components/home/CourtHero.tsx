@@ -47,14 +47,27 @@ export default function CourtHero() {
     }
 
     let ready = false
+    let slow = false
     const startLoop = () => {
-      if (!fluid || !ready || raf) return
+      if (!fluid || !ready || raf || slow) return
       let last = performance.now()
+      // Keep the effect at 24 fps or better: watch the frame time and cut
+      // quality step by step; if even the cheapest setting is too slow,
+      // stop simulating and leave the last frame on screen.
+      let avg = 16, n = 0
       const loop = (now: number) => {
         if (!alive || !fluid) return
+        const dt = now - last
         intro(now)
-        fluid.frame((now - last) / 1000)
+        fluid.frame(dt / 1000)
         last = now
+        if (document.visibilityState === 'visible' && dt < 500) {
+          avg = avg * 0.92 + dt * 0.08
+          if (++n > 45 && avg > 1000 / 30) {
+            n = 0
+            if (!fluid.degrade() && avg > 1000 / 24) { cancelAnimationFrame(raf); raf = 0; slow = true; return }
+          }
+        }
         raf = requestAnimationFrame(loop)
       }
       raf = requestAnimationFrame(loop)
@@ -136,7 +149,7 @@ export default function CourtHero() {
     <section ref={sectionRef} className="court-hero" aria-labelledby="hero-title">
       <canvas ref={canvasRef} className="court-hero-canvas" aria-hidden="true" />
       <div className="container-max court-hero-copy">
-        <h1 id="hero-title" className="h-display">Film a rep. Dime sees the rest.</h1>
+        <h1 id="hero-title" className="h-display" style={{ color: 'var(--chalk)' }}>Film a rep. Dime sees the rest.</h1>
         <p className="lede" style={{ color: 'var(--text-muted)' }}>
           Point your phone at a pass or a set. Dime tracks 17 points on your body, scores the rep
           out of 100 and tells you the one thing to fix next.

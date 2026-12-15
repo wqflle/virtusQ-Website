@@ -163,7 +163,7 @@ function ResultsPhone() {
     { l: 'PLATFORM ANGLE', v: 88, c: '#FF5B1F' },
     { l: 'CONTACT TIMING', v: 76, c: '#FF5B1F' },
     { l: 'WEIGHT TRANSFER', v: 71, c: '#ff9d00' },
-    { l: 'FOREARM STABILITY', v: 64, c: '#ff3d3d' },
+    { l: 'FOREARM STABILITY · FIX FIRST', v: 64, c: '#ff3d3d' },
   ]
   return (
     <PhoneShell>

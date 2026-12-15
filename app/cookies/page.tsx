@@ -3,7 +3,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import CookieSettingsButton from '@/components/layout/CookieSettingsButton'
 
 export const metadata: Metadata = {
-  title: 'Cookie policy · Dime',
+  title: 'Cookie policy',
   description: 'What this website stores on your device and why.',
   alternates: { canonical: 'https://virtusq.com/cookies' },
 }

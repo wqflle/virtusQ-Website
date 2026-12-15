@@ -30,9 +30,9 @@ export default function Navbar() {
         right: 0,
         zIndex: 200,
         transition: 'background 0.3s, border-color 0.3s, backdrop-filter 0.3s',
-        background: scrolled ? 'rgba(13,35,82,0.92)' : 'transparent',
+        background: scrolled ? 'rgba(16,17,20,0.9)' : 'transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
+        borderBottom: 'none',
       }}
     >
       <div className="container-max flex items-center justify-between" style={{ height: '68px' }}>

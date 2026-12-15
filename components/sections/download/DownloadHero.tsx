@@ -42,8 +42,8 @@ function PhoneMockup() {
   const metrics = [
     { label: 'PLATFORM ANGLE', val: 88, color: '#FF5B1F' },
     { label: 'CONTACT TIMING', val: 76, color: '#FF5B1F' },
-    { label: 'WEIGHT TRANSFER', val: 71, color: '#ff9d00' },
-    { label: 'FOREARM STABILITY', val: 64, color: '#ff3d3d' },
+    { label: 'WEIGHT TRANSFER · WATCH', val: 71, color: '#ff9d00' },
+    { label: 'FOREARM STABILITY · FIX FIRST', val: 64, color: '#ff3d3d' },
   ]
 
   return (
@@ -64,7 +64,7 @@ function PhoneMockup() {
           border: '2px solid rgba(255,255,255,0.1)',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 40px 100px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.03)',
+          boxShadow: '0 40px 100px rgba(8,9,12,0.85), 0 0 0 1px rgba(243,239,230,0.04)',
         }}
       >
         <div

@@ -3,7 +3,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Refund policy · Dime',
+  title: 'Refund policy',
   description: 'How refunds work for Dime subscriptions.',
   alternates: { canonical: 'https://virtusq.com/refunds' },
 }

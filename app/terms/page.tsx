@@ -4,7 +4,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Terms of use · Dime',
+  title: 'Terms of use',
   description: 'The terms for using the Dime app and website.',
   alternates: { canonical: 'https://virtusq.com/terms' },
 }

@@ -4,7 +4,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Delete your account · Dime',
+  title: 'Delete your account',
   description: 'How to delete your Dime account and data.',
   alternates: { canonical: 'https://virtusq.com/delete-account' },
 }

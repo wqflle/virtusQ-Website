@@ -5,7 +5,7 @@ import PricingHero from '@/components/sections/pricing/PricingHero'
 import PricingFAQ from '@/components/sections/pricing/PricingFAQ'
 
 export const metadata: Metadata = {
-  title: 'Pricing — Dime',
+  title: 'Pricing',
   description: 'Start free with 3 analyses. Upgrade to Elite in the app for unlimited analyses and the AI coach.',
 }
 

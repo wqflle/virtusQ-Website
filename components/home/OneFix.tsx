@@ -26,6 +26,7 @@ export default function OneFix() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const items = useRef<(HTMLLIElement | null)[]>([])
   const [done, setDone] = useState(false)
+  const [cleared, setCleared] = useState(false)
 
   useEffect(() => {
     const root = box.current, cv = canvas.current
@@ -34,10 +35,12 @@ export default function OneFix() {
     let raf = 0
     let fired = false
 
+    const settle = () => setCleared(true)
+
     const burst = () => {
       if (fired) return
       fired = true
-      if (reduce) { setDone(true); return }
+      if (reduce) { setDone(true); setCleared(true); return }
 
       const dpr = Math.min(2, window.devicePixelRatio || 1)
       const rb = root.getBoundingClientRect()
@@ -50,7 +53,7 @@ export default function OneFix() {
       const parts: Particle[] = []
       const scratch = document.createElement('canvas')
       const sctx = scratch.getContext('2d', { willReadFrequently: true })!
-      let color = '#13306E'
+      let color = '#101114'
       items.current.forEach((li, i) => {
         if (!li || i === KEEP) return
         const r = li.getBoundingClientRect()
@@ -65,7 +68,8 @@ export default function OneFix() {
         sctx.fillStyle = '#000'
         sctx.fillText(li.textContent || '', 0, scratch.height / 2)
         const data = sctx.getImageData(0, 0, scratch.width, scratch.height).data
-        const step = 3
+        // Cap the particle count so the break-up holds 24 fps on slow phones.
+        const step = window.innerWidth < 600 ? 4 : 3
         const ox = r.left - rb.left, oy = r.top - rb.top
         for (let y = 0; y < scratch.height; y += step) {
           for (let x = 0; x < scratch.width; x += step) {
@@ -82,9 +86,12 @@ export default function OneFix() {
           }
         }
       })
+      // Hold the wall's height so the page doesn't jump when the lines go.
+      root.style.minHeight = `${rb.height}px`
       setDone(true) // hides the DOM lines; the particles take their place
 
       const start = performance.now()
+      let prevT = start, slowFrames = 0
       const tick = (now: number) => {
         const t = now - start
         ctx.clearRect(0, 0, rb.width, rb.height)
@@ -102,8 +109,12 @@ export default function OneFix() {
           ctx.fillRect(p.x, p.y, 2.2 * p.life + 0.6, 2.2 * p.life + 0.6)
         }
         ctx.globalAlpha = 1
+        // Too slow for smooth motion: finish now instead of stuttering.
+        if (now - prevT > 1000 / 24 && t > 300) { slowFrames++ } else { slowFrames = 0 }
+        prevT = now
+        if (slowFrames > 6) { ctx.clearRect(0, 0, rb.width, rb.height); settle(); return }
         if (alive) raf = requestAnimationFrame(tick)
-        else ctx.clearRect(0, 0, rb.width, rb.height)
+        else { ctx.clearRect(0, 0, rb.width, rb.height); settle() }
       }
       raf = requestAnimationFrame(tick)
     }
@@ -126,7 +137,7 @@ export default function OneFix() {
           Most feedback is a list. Dime looks across all your reps, finds the fault that keeps coming
           back, and gives you that one thing with a drill for it.
         </p>
-        <div ref={box} className={`onefix-wall${done ? ' is-done' : ''}`}>
+        <div ref={box} className={`onefix-wall${done ? ' is-done' : ''}${cleared ? ' is-cleared' : ''}`}>
           <canvas ref={canvas} className="onefix-canvas" aria-hidden="true" />
           <ul>
             {CUES.map((c, i) => (

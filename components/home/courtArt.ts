@@ -29,9 +29,9 @@ const BONES: [string, string][] = [
 
 export const COLORS = {
   court: '#13306E',
-  courtDeep: '#0D2352',
+  courtDeep: '#101114', // Dime ink
   zone: '#FF5B1F',
-  line: '#FFFFFF',
+  line: '#F3EFE6', // Dime chalk
 }
 
 export type Frame = { x: number; y: number; s: number } // figure box in px
@@ -114,7 +114,7 @@ export function drawDimeLayer(ctx: CanvasRenderingContext2D, w: number, h: numbe
   const f = figureBox(w, h)
   ctx.fillStyle = COLORS.zone
   ctx.fillRect(0, 0, w, h)
-  courtLines(ctx, w, h, f, 'rgba(13,35,82,0.55)')
+  courtLines(ctx, w, h, f, 'rgba(16,17,20,0.5)')
 
   const ink = COLORS.courtDeep
   const thin = Math.max(2, f.s * 0.006)
@@ -124,7 +124,7 @@ export function drawDimeLayer(ctx: CanvasRenderingContext2D, w: number, h: numbe
   const [w1x, w1y] = pt(f, POSE.lWr), [e1x, e1y] = pt(f, POSE.lEl)
   const [bx, by] = pt(f, BALL)
   ctx.setLineDash([thin * 3, thin * 3])
-  ctx.strokeStyle = 'rgba(13,35,82,0.7)'; ctx.lineWidth = thin
+  ctx.strokeStyle = 'rgba(16,17,20,0.7)'; ctx.lineWidth = thin
   ctx.beginPath(); ctx.moveTo(e1x, e1y); ctx.lineTo(w1x + (w1x - e1x) * 0.9, w1y + (w1y - e1y) * 0.9); ctx.stroke()
   ctx.setLineDash([])
 
@@ -177,7 +177,9 @@ export function drawDimeLayer(ctx: CanvasRenderingContext2D, w: number, h: numbe
   ctx.font = `700 ${fs}px ${face}`
   c2.fontStretch = 'normal'
   const textW = Math.max(scoreW, ctx.measureText(label2).width)
-  const sx = Math.min(f.x + f.s * 0.6, w - textW - Math.max(20, w * 0.03))
+  // Keep the readout clear of the sideline and the screen edge.
+  const sideX = f.x + f.s * 0.86
+  const sx = Math.min(f.x + f.s * 0.6, sideX - textW - f.s * 0.03, w - textW - Math.max(20, w * 0.03))
   const sy = f.y + f.s * 0.2
   ctx.font = `800 ${f.s * 0.16}px ${face}`
   c2.fontStretch = 'expanded'

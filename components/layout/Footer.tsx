@@ -24,7 +24,7 @@ const LINKS = {
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: '1px solid rgba(255,255,255,0.08)', background: 'var(--void)' }}>
+    <footer style={{ background: 'var(--void)' }}>
       <div className="container-max py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
           <div className="col-span-2 md:col-span-1">
@@ -42,7 +42,7 @@ export default function Footer() {
 
           {Object.entries(LINKS).map(([category, items]) => (
             <nav key={category} aria-label={category}>
-              <h2 className="text-[11px] font-mono font-bold tracking-[0.18em] uppercase mb-5" style={{ color: 'var(--text-subtle)' }}>
+              <h2 className="text-[15px] font-bold mb-4" style={{ color: 'var(--text-subtle)' }}>
                 {category}
               </h2>
               <ul className="space-y-3.5">

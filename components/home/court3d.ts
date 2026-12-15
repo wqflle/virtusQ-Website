@@ -25,7 +25,7 @@ const COLORS = {
   court: '#245099',  // in-court blue
   zone: '#F2581E',   // free zone (Dime orange under hall lights)
   line: '#F7F7F2',
-  arena: '#0B1A3C',
+  arena: '#101218', // Dime ink, a touch of the hall's blue
 }
 
 export const SCREEN_SRCS = [
@@ -235,7 +235,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   // Arena floor around the playing area, then the court itself.
   const surround = new THREE.Mesh(
     new THREE.PlaneGeometry(140, 140),
-    new THREE.MeshStandardMaterial({ color: '#13254d', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ color: '#181b24', roughness: 0.9 }),
   )
   surround.rotation.x = -Math.PI / 2
   surround.position.y = -0.002
@@ -254,7 +254,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
 
   // Posts, padding, net, antennas, cable.
   const postMat = new THREE.MeshStandardMaterial({ color: '#d9dde4', metalness: 0.6, roughness: 0.35 })
-  const padMat = new THREE.MeshStandardMaterial({ color: '#0D2352', roughness: 0.7 })
+  const padMat = new THREE.MeshStandardMaterial({ color: '#101114', roughness: 0.7 })
   for (const z of [-5.5, 5.5]) {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 20), postMat)
     post.position.set(0, 1.3, z); post.castShadow = true; scene.add(post)
@@ -285,7 +285,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   const boardTex = (() => {
     const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 96
     const g = cv.getContext('2d')!
-    g.fillStyle = '#0D2352'; g.fillRect(0, 0, 2048, 96)
+    g.fillStyle = '#101114'; g.fillRect(0, 0, 2048, 96)
     g.font = `800 58px 'Archivo Variable', system-ui, sans-serif`
     ;(g as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = 'expanded'
     g.textBaseline = 'middle'
@@ -304,17 +304,17 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   }
   const addBoard = (len: number, x: number, z: number, ry: number) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(len, 0.9, 0.12), [
-      new THREE.MeshStandardMaterial({ color: '#0a1530' }), new THREE.MeshStandardMaterial({ color: '#0a1530' }),
-      new THREE.MeshStandardMaterial({ color: '#0a1530' }), new THREE.MeshStandardMaterial({ color: '#0a1530' }),
-      boardMat(len), new THREE.MeshStandardMaterial({ color: '#0a1530' }),
+      new THREE.MeshStandardMaterial({ color: '#14161c' }), new THREE.MeshStandardMaterial({ color: '#14161c' }),
+      new THREE.MeshStandardMaterial({ color: '#14161c' }), new THREE.MeshStandardMaterial({ color: '#14161c' }),
+      boardMat(len), new THREE.MeshStandardMaterial({ color: '#14161c' }),
     ])
     b.position.set(x, 0.45, z); b.rotation.y = ry; b.castShadow = true
     scene.add(b)
   }
   addBoard(FLOOR_W, -FLOOR_L / 2 - 0.3, 0, Math.PI / 2)            // far end
   addBoard(FLOOR_L, 0, -FLOOR_W / 2 - 0.3, 0)                        // far sideline
-  const standMat = new THREE.MeshStandardMaterial({ color: '#172b57', roughness: 0.95 })
-  const seatMat = new THREE.MeshStandardMaterial({ color: '#22407e', roughness: 0.8 })
+  const standMat = new THREE.MeshStandardMaterial({ color: '#1a1d26', roughness: 0.95 })
+  const seatMat = new THREE.MeshStandardMaterial({ color: '#232838', roughness: 0.8 })
   const addStand = (len: number, ox: number, oz: number, ry: number) => {
     const g = new THREE.Group()
     for (let r = 0; r < 12; r++) {
@@ -328,6 +328,27 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   }
   addStand(FLOOR_W + 6, -FLOOR_L / 2, 0, Math.PI / 2)
   addStand(FLOOR_L + 6, 0, -FLOOR_W / 2, 0)
+
+  // Arena backdrop: the stands and lighting rig from a generated photo
+  // (public/arena.png), wrapped on curved walls behind the far end and the
+  // far sideline. Only the top of the photo is used (no floor, no net).
+  // If the file is missing, the modelled stands above are enough.
+  await new Promise<void>((resolve) => {
+    new THREE.TextureLoader().load('/arena.png', (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.repeat.set(1, 0.4)
+      tex.offset.set(0, 0.6)
+      tex.anisotropy = 4
+      const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: true, color: '#c9ccd6' })
+      for (const center of [-Math.PI / 2, Math.PI]) {
+        const span = 1.5
+        const wall = new THREE.Mesh(new THREE.CylinderGeometry(34, 34, 17, 48, 1, true, center - span / 2, span), mat)
+        wall.position.y = 8
+        scene.add(wall)
+      }
+      resolve()
+    }, undefined, () => resolve())
+  })
 
   // App screens standing at the six rotation positions on our half.
   const loader = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
@@ -359,6 +380,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   })
 
   let progress = 0
+  let slowRenders = 0
   let keys = KEYS
   let curve = new THREE.CatmullRomCurve3(keys.map((k) => k.pos), false, 'centripetal')
   const tmpLook = new THREE.Vector3()
@@ -393,7 +415,21 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
       }
       place()
     },
-    render() { renderer.render(scene, camera) },
+    render() {
+      // Hold 24 fps while scrolling: drop resolution, then shadows, if a frame is slow.
+      const t0 = performance.now()
+      renderer.render(scene, camera)
+      const ms = performance.now() - t0
+      if (ms > 1000 / 30) {
+        slowRenders++
+        if (slowRenders > 3 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); api.resize(); slowRenders = 0 }
+        else if (slowRenders > 3 && renderer.shadowMap.enabled) {
+          renderer.shadowMap.enabled = false
+          scene.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m) m.needsUpdate = true })
+          slowRenders = 0
+        }
+      } else slowRenders = 0
+    },
     dispose() {
       renderer.dispose()
       pmrem.dispose()

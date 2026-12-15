@@ -3,7 +3,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Accessibility · Dime',
+  title: 'Accessibility',
   description: 'Our commitment to making Dime usable for everyone.',
   alternates: { canonical: 'https://virtusq.com/accessibility' },
 }

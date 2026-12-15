@@ -4,7 +4,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Contact · Dime',
+  title: 'Contact',
   description: 'Contact Dime for support, clubs, privacy or account requests.',
   alternates: { canonical: 'https://virtusq.com/contact' },
 }

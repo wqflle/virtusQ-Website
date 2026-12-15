@@ -4,7 +4,7 @@ import LegalPage from '@/components/legal/LegalPage'
 import { BUSINESS } from '@/lib/business'
 
 export const metadata: Metadata = {
-  title: 'Privacy policy · Dime',
+  title: 'Privacy policy',
   description: 'How Dime collects, uses, shares and protects your personal information.',
   alternates: { canonical: 'https://virtusq.com/privacy' },
 }
