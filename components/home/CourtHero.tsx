@@ -14,7 +14,7 @@ export default function CourtHero() {
     if (!section || !canvas) return
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1)
     const top = document.createElement('canvas')
     const bottom = document.createElement('canvas')
 
@@ -59,8 +59,12 @@ export default function CourtHero() {
         if (!alive || !fluid) return
         const dt = now - last
         intro(now)
+        applyInput()
         fluid.frame(dt / 1000)
         last = now
+        // Nothing moving for 5 s: the liquid has settled, so stop drawing
+        // until the next pointer move.
+        if (now - lastInput > 5000 && now > introStart + 5000) { raf = 0; return }
         if (document.visibilityState === 'visible' && dt < 500) {
           avg = avg * 0.92 + dt * 0.08
           if (++n > 45 && avg > 1000 / 30) {
@@ -100,17 +104,30 @@ export default function CourtHero() {
       introPrev = px
     }
 
+    // Pointer input is collected and applied once per frame. A gaming mouse
+    // can send 1000 moves a second; splatting on every one queued thousands
+    // of GPU passes a second and forced a layout read each time.
     let prev: [number, number] | null = null
+    let pending: [number, number] | null = null
+    let rect = canvas.getBoundingClientRect()
+    let lastInput = performance.now()
     const onMove = (e: PointerEvent) => {
       if (!fluid) return
-      const r = canvas.getBoundingClientRect()
-      const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr
+      pending = [(e.clientX - rect.left) * dpr, (e.clientY - rect.top) * dpr]
+      lastInput = performance.now()
+      if (!raf) startLoop()
+    }
+    const applyInput = () => {
+      if (!fluid || !pending) return
+      const [x, y] = pending
+      pending = null
       if (prev) {
         const dx = x - prev[0], dy = y - prev[1]
         if (dx * dx + dy * dy > 1) fluid.splat(x / canvas.width, 1 - y / canvas.height, dx, -dy)
       }
       prev = [x, y]
     }
+    const onScrollRect = () => { rect = canvas.getBoundingClientRect() }
     const onLeave = () => { prev = null }
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined
@@ -118,6 +135,7 @@ export default function CourtHero() {
       clearTimeout(resizeTimer)
       resizeTimer = setTimeout(() => {
         paintLayers()
+        rect = canvas.getBoundingClientRect()
         if (fluid) { fluid.resize(); fluid.setLayers(top, bottom) } else drawStill()
       }, 150)
     }
@@ -131,7 +149,8 @@ export default function CourtHero() {
 
     setup()
     io.observe(section)
-    section.addEventListener('pointermove', onMove)
+    section.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('scroll', onScrollRect, { passive: true })
     section.addEventListener('pointerleave', onLeave)
     window.addEventListener('resize', onResize)
     return () => {
@@ -139,6 +158,7 @@ export default function CourtHero() {
       cancelAnimationFrame(raf)
       io.disconnect()
       section.removeEventListener('pointermove', onMove)
+      window.removeEventListener('scroll', onScrollRect)
       section.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('resize', onResize)
       fluid?.destroy(); fluid = null

@@ -29,9 +29,9 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 200,
-        transition: 'background 0.3s, border-color 0.3s, backdrop-filter 0.3s',
-        background: scrolled ? 'rgba(16,17,20,0.9)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        transition: 'background 0.3s',
+        background: scrolled ? 'rgba(16,17,20,0.97)' : 'transparent',
+        
         borderBottom: 'none',
       }}
     >
@@ -94,8 +94,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
             style={{
-              background: 'rgba(5,6,14,0.97)',
-              backdropFilter: 'blur(20px)',
+              background: 'rgba(16,17,20,0.98)',
               borderBottom: '1px solid rgba(255,255,255,0.05)',
             }}
           >

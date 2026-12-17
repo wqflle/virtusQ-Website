@@ -69,7 +69,7 @@ export default function OneFix() {
         sctx.fillText(li.textContent || '', 0, scratch.height / 2)
         const data = sctx.getImageData(0, 0, scratch.width, scratch.height).data
         // Cap the particle count so the break-up holds 24 fps on slow phones.
-        const step = window.innerWidth < 600 ? 4 : 3
+        const step = window.innerWidth < 600 ? 4 : 3 // ~3-12k particles
         const ox = r.left - rb.left, oy = r.top - rb.top
         for (let y = 0; y < scratch.height; y += step) {
           for (let x = 0; x < scratch.width; x += step) {
@@ -96,18 +96,22 @@ export default function OneFix() {
         const t = now - start
         ctx.clearRect(0, 0, rb.width, rb.height)
         ctx.fillStyle = color
+        // Group particles into 6 brightness buckets and fill each bucket as
+        // one path: a few draw calls per frame instead of tens of thousands.
+        const buckets: Path2D[] = Array.from({ length: 6 }, () => new Path2D())
         let alive = 0
         for (const p of parts) {
-          if (t < p.delay) { ctx.globalAlpha = 1; ctx.fillRect(p.x, p.y, 2.2, 2.2); alive++; continue }
+          if (t < p.delay) { buckets[5].rect(p.x, p.y, 2.2, 2.2); alive++; continue }
           p.vx += (Math.random() - 0.3) * 0.25
           p.vy -= 0.04
           p.x += p.vx; p.y += p.vy
           p.life -= 0.018
           if (p.life <= 0) continue
           alive++
-          ctx.globalAlpha = p.life
-          ctx.fillRect(p.x, p.y, 2.2 * p.life + 0.6, 2.2 * p.life + 0.6)
+          const sz = 2.2 * p.life + 0.6
+          buckets[Math.min(5, Math.floor(p.life * 6))].rect(p.x, p.y, sz, sz)
         }
+        for (let b = 0; b < 6; b++) { ctx.globalAlpha = (b + 1) / 6; ctx.fill(buckets[b]) }
         ctx.globalAlpha = 1
         // Too slow for smooth motion: finish now instead of stuttering.
         if (now - prevT > 1000 / 24 && t > 300) { slowFrames++ } else { slowFrames = 0 }

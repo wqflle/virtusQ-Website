@@ -144,14 +144,11 @@ body {
 
 /* ── Glassmorphism ── */
 .glass {
-  background: rgba(255, 255, 255, 0.025);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(243, 239, 230, 0.04);
   border: 1px solid var(--border);
 }
 .glass-cyan {
-  background: rgba(255, 91, 31, 0.04);
-  backdrop-filter: blur(24px);
+  background: rgba(255, 91, 31, 0.06);
   border: 1px solid var(--border-cyan);
 }
 

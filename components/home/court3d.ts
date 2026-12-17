@@ -199,12 +199,14 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
     return null
   }
   const small = window.innerWidth < 760
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.NeutralToneMapping
   renderer.toneMappingExposure = 0.92
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
+  renderer.shadowMap.autoUpdate = false // the light never moves: bake once, re-render on demand
+  renderer.shadowMap.needsUpdate = true
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(COLORS.arena)
@@ -220,7 +222,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   const key = new THREE.DirectionalLight('#ffffff', 1.5)
   key.position.set(4, 18, 6)
   key.castShadow = true
-  key.shadow.mapSize.set(2048, 2048)
+  key.shadow.mapSize.set(1024, 1024)
   const sc = key.shadow.camera
   sc.left = -16; sc.right = 16; sc.top = 11; sc.bottom = -11; sc.near = 1; sc.far = 40
   key.shadow.bias = -0.0004
@@ -380,6 +382,7 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   })
 
   let progress = 0
+  let dirty = true, rendered = false
   let slowRenders = 0
   let keys = KEYS
   let curve = new THREE.CatmullRomCurve3(keys.map((k) => k.pos), false, 'centripetal')
@@ -399,7 +402,12 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
   }
 
   const api: CourtScene = {
-    setProgress(p) { progress = p; place() },
+    setProgress(p) {
+      if (Math.abs(p - progress) < 0.0005 && rendered) return
+      progress = p; place(); dirty = true
+      // Panels move while they stand up, so their shadows need a refresh.
+      renderer.shadowMap.needsUpdate = true
+    },
     resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight
       if (!w || !h) return
@@ -408,6 +416,8 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
       // Narrow screens: widen the lens so the court still fits.
       camera.fov = camera.aspect < 0.8 ? 52 : camera.aspect < 1.2 ? 46 : 38
       camera.updateProjectionMatrix()
+      dirty = true
+      renderer.shadowMap.needsUpdate = true
       const next = camera.aspect < 0.8 ? KEYS_NARROW : KEYS
       if (next !== keys) {
         keys = next
@@ -416,6 +426,8 @@ export async function createCourt(canvas: HTMLCanvasElement, onReady: () => void
       place()
     },
     render() {
+      if (!dirty) return
+      dirty = false; rendered = true
       // Hold 24 fps while scrolling: drop resolution, then shadows, if a frame is slow.
       const t0 = performance.now()
       renderer.render(scene, camera)
