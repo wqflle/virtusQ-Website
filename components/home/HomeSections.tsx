@@ -1,39 +1,5 @@
 import Link from 'next/link'
 
-const STEPS = [
-  {
-    title: 'Film one rep',
-    body: 'Prop your phone up side-on or front-on, full body in frame. A pass or a set, from training or your backyard.',
-  },
-  {
-    title: 'Get your score and your fix',
-    body: 'You get a score out of 100, how your posture and control rated, and the one fix to work on, with a drill.',
-  },
-  {
-    title: 'Re-test',
-    body: 'Film the same skill again after a few sessions. Dime shows the change since your last rep, so you know the fix worked.',
-  },
-]
-
-export function HowItWorks() {
-  return (
-    <section id="how-it-works" className="how court-line-top" aria-labelledby="how-title">
-      <div className="container-max">
-        <h2 id="how-title" className="h-section">How it works</h2>
-        <ol className="how-steps">
-          {STEPS.map((s, i) => (
-            <li key={s.title}>
-              <span className="how-num" aria-hidden="true">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
-
 export function Clubs() {
   return (
     <section id="clubs" className="clubs" aria-labelledby="clubs-title">
@@ -75,7 +41,85 @@ export function FinalCall() {
         <h2 id="final-title" className="h-display">Your next rep is the first data point.</h2>
         <div className="court-hero-ctas">
           <Link href="/download" className="btn-zone">Download Dime</Link>
-          <Link href="/pricing" className="btn-line">See pricing</Link>
+          <Link href="/#pricing" className="btn-line">See pricing</Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const PLANS = [
+  {
+    name: 'Free',
+    price: '$0',
+    note: 'No card needed',
+    points: ['3 analyses to start, then 1 a day', 'Score out of 100 and your one fix', 'Score change on every re-test', '3 AI coach messages'],
+    cta: { label: 'Get the app', href: '/download', style: 'btn-line' },
+  },
+  {
+    name: 'Elite',
+    price: 'In the app',
+    note: 'Monthly or yearly, in your local currency',
+    points: ['Unlimited analyses', 'Unlimited AI coach on your own clips', 'Pattern Finder and matched drills', 'Progress history, weekly recaps'],
+    cta: { label: 'Start Elite', href: '/download', style: 'btn-zone' },
+    featured: true,
+  },
+  {
+    name: 'Club',
+    price: '$200',
+    note: 'A month, up to 15 players',
+    points: ['Elite for every player', 'Players join with your club code', 'Coach dashboard and leaderboard', 'Add or remove players any time'],
+    cta: { label: 'Start a club', href: '/download', style: 'btn-line' },
+  },
+]
+
+export function Pricing() {
+  return (
+    <section id="pricing" className="pricing" aria-labelledby="pricing-title">
+      <div className="container-max">
+        <h2 id="pricing-title" className="h-section">Pricing</h2>
+        <ul className="plans">
+          {PLANS.map((p) => (
+            <li key={p.name} className={p.featured ? 'plan is-featured' : 'plan'}>
+              <h3>{p.name}</h3>
+              <p className="plan-price">{p.price}</p>
+              <p className="plan-note">{p.note}</p>
+              <ul>
+                {p.points.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+              <Link href={p.cta.href} className={p.cta.style}>{p.cta.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="plans-fine">
+          Subscriptions are billed by the App Store or Google Play and you can cancel any time in your
+          store settings. See the <Link href="/refunds">refund policy</Link>.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+const FAQ = [
+  ['What kind of video works best?', 'A short clip, 5 to 30 seconds, of one skill. Film side-on or front-on in good light with your whole body in frame.'],
+  ['How accurate is it?', 'The score comes from tracking your body in the clip, so a steady, well-lit clip with your whole body in view gives the most reliable result. It’s a training aid, not a replacement for your coach.'],
+  ['Which phones does it work on?', 'iPhone now. Android is coming soon.'],
+  ['How does the Club plan work?', 'The coach buys Club in the app and shares the club code. Each player enters the code in the app and gets Elite, up to 15 players.'],
+  ['Do you keep my videos?', 'Clips are sent to our servers to be analysed and your results are saved to your account. Clips are only kept to improve the AI if you turn that on. You can delete your account and data at any time.'],
+]
+
+export function Faq() {
+  return (
+    <section className="faq" aria-labelledby="faq-title">
+      <div className="container-max faq-inner">
+        <h2 id="faq-title" className="h-section">Questions</h2>
+        <div>
+          {FAQ.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

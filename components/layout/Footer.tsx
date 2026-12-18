@@ -4,10 +4,10 @@ import CookieSettingsButton from './CookieSettingsButton'
 
 const LINKS = {
   Product: [
-    { label: 'Features', href: '/features' },
-    { label: 'Download', href: '/download' },
-    { label: 'Pricing', href: '/pricing' },
     { label: 'How it works', href: '/#how-it-works' },
+    { label: 'Clubs', href: '/#clubs' },
+    { label: 'Pricing', href: '/#pricing' },
+    { label: 'Download', href: '/download' },
   ],
   Company: [
     { label: 'Contact', href: '/contact' },

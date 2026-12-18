@@ -1,23 +1,6 @@
-import type { Metadata } from 'next'
-import FeaturesHero from '@/components/sections/features/FeaturesHero'
-import FeaturesDetail from '@/components/sections/features/FeaturesDetail'
-import AIEngine from '@/components/sections/AIEngine'
-import FeatureGrid from '@/components/sections/FeatureGrid'
-import FinalCTA from '@/components/sections/FinalCTA'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Features',
-  description: 'Frame-by-frame biomechanics analysis, AI performance scoring, position-specific coaching, and progress tracking for volleyball athletes.',
-}
-
+// Everything the old features page said now lives on the home page.
 export default function FeaturesPage() {
-  return (
-    <>
-      <FeaturesHero />
-      <FeaturesDetail />
-      <AIEngine />
-      <FeatureGrid />
-      <FinalCTA />
-    </>
-  )
+  redirect('/#how-it-works')
 }

@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowRight } from 'lucide-react'
 
 const NAV_LINKS = [
-  { label: 'Features', href: '/features' },
-  { label: 'Download', href: '/download' },
-  { label: 'Pricing', href: '/pricing' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Clubs', href: '/#clubs' },
+  { label: 'Pricing', href: '/#pricing' },
 ]
 
 export default function Navbar() {
